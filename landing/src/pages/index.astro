@@ -1,0 +1,1003 @@
+---
+const navigation = {
+  "Buy car": [["Featured cars", "#featured-cars"], ["How buying works", "#how-it-works"]],
+  "Sell car": [["Get a valuation", "#sell-car"], ["Doorstep inspection", "#sell-car"]],
+  More: [["NU Benefits", "#nu-benefits"], ["Nippon verification", "#nippon-verification"]],
+};
+const models = {
+  "Maruti Suzuki": ["Baleno", "Swift", "Wagon R", "Dzire"],
+  Hyundai: ["Creta", "i20", "Grand i10", "Venue"],
+  Tata: ["Nexon", "Tiago", "Altroz", "Punch"],
+  Honda: ["City", "Amaze", "Jazz", "WR-V"],
+};
+const explore = {
+  "Price Range": ["Under ₹3 lakh", "₹3–4 lakh", "₹4–5 lakh", "₹5–6 lakh", "₹6–8 lakh", "₹8–10 lakh", "Above ₹10 lakh"],
+  "Make and Model": [],
+  Year: ["2023", "2022", "2021"],
+  Fuel: ["Petrol", "Diesel", "Electric"],
+  "KM Driven": ["Under 20,000 km", "20,000–40,000 km", "Above 40,000 km"],
+  "Body Type": ["SUV", "Sedan", "Hatchback"],
+  Transmission: ["Automatic", "Manual"],
+};
+---
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NU by Nippon — Buy Nippon Verified Used Cars | nubynippon</title>
+  <meta name="description" content="Explore Nippon-verified used cars with 200+ point inspections, transparent fixed pricing, doorstep test drives, a 1-year warranty, and free RC transfer.">
+  <meta name="theme-color" content="#c41219">
+  <link rel="canonical" href="https://nubynippon.com/">
+  <link rel="preload" as="image" href="/assets/images/hero-landing.webp" fetchpriority="high">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NU by Nippon — Nippon-verified used cars">
+  <meta property="og:description" content="Find your next car with Nippon’s 200+ point inspection, transparent pricing, and warranty support.">
+  <meta property="og:url" content="https://nubynippon.com/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="/assets/global.css">
+  <script is:inline src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script is:inline id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+const brandStyles = getComputedStyle(document.documentElement);
+const brandRed = brandStyles.getPropertyValue('--brand-red').trim();
+const brandBlack = brandStyles.getPropertyValue('--brand-black').trim();
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'nu-red': brandRed,
+        'nu-black': brandBlack,
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'light-primary': brandRed,
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFEDEB',
+        'light-on-primary-container': '#680011',
+        'light-secondary': brandBlack,
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F3F0F4',
+        'light-on-secondary-container': '#1B1B1E',
+        'light-tertiary': '#47464A',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#E4E1E6',
+        'light-on-tertiary-container': '#1B1B1E',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': brandBlack,
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#E4E1E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F8F9',
+        'light-surface-container': '#F2F2F4',
+        'light-surface-container-high': '#EAEAEF',
+        'light-surface-container-highest': '#E3E1E6',
+        'light-on-surface': brandBlack,
+        'light-surface-variant': '#F3F0F4',
+        'light-on-surface-variant': '#47464A',
+        'light-outline': '#78767A',
+        'light-outline-variant': '#E4E1E6',
+        'light-inverse-surface': brandBlack,
+        'light-inverse-on-surface': '#FFFFFF',
+        'light-inverse-primary': '#FFB3B1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['var(--font-heading)'],
+        'headline': ['var(--font-heading)'],
+        'title': ['var(--font-body)'],
+        'body': ['var(--font-body)'],
+        'label': ['var(--font-body)'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style is:inline>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [id] { scroll-margin-top: 8.5rem; }
+    h1, h2, h3, h4 { text-align: center; }
+    @media (max-width: 767px) {
+      .mobile-search-toggle { display: flex; }
+      .testimonial-viewport { overflow: hidden; }
+      .testimonial-viewport { width: 100%; overflow: hidden; }
+      .testimonial-viewport .testimonial-track { display: flex !important; width: 100%; gap: 0 !important; grid-template-columns: none; transition: transform 600ms cubic-bezier(.22,.68,0,1); }
+      .testimonial-viewport .testimonial-track > article { width: 100%; min-width: 100%; flex: 0 0 100%; }
+    }
+    @media (min-width: 768px) {
+      .testimonial-track { display: grid; }
+      [id] { scroll-margin-top: 10.5rem; }
+
+    }
+    .header-panel {
+      position: absolute;
+      z-index: 20;
+      width: 13rem;
+      padding: 8px;
+      background: white;
+      color: #000;
+      border: 1px solid #dddfe0;
+      border-radius: 12px;
+      box-shadow: 0 12px 32px rgb(7 25 32 / 15%);
+      font: 500 14px/1.4 var(--font-body);
+    }
+    .header-panel :is(a,button), .header-panel > li {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 6px; text-align: left;
+    }
+    .header-panel :is(a,button):is(:hover,:focus-visible),
+    .header-panel button[aria-pressed="true"] { background: #f2f2f2; color: #000; }
+    .explore-menu summary {
+      display: flex; align-items: center; gap: 8px; min-height: 44px;
+      font-size: 14px; font-weight: 500; cursor: pointer; list-style: none;
+    }
+    .explore-menu summary::-webkit-details-marker { display: none; }
+    .explore-menu summary i {
+      width: 6px; height: 6px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .landing-hero { position: relative; height: 80vh; height: 80svh; min-height: 360px; overflow: hidden; background: #071920; }
+    .landing-hero-image { position: absolute; inset: 0; opacity: 0; transform: translateX(8%); transition: opacity 700ms ease, transform 900ms cubic-bezier(.2,.75,.25,1); will-change: opacity, transform; }
+    .landing-hero-image.is-active { opacity: 1; transform: translateX(0); }
+    .landing-hero h1 { opacity: 1; transition: opacity 250ms ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .landing-hero-image, .landing-hero h1 { transition: none; }
+    }
+    .landing-hero::after {
+      content: "";
+      position: absolute;
+      inset: 45% 0 0;
+      background: linear-gradient(transparent, rgb(0 0 0 / 68%));
+      pointer-events: none;
+    }
+    .landing-hero h1 {
+      position: absolute;
+      z-index: 1;
+      bottom: clamp(24px, 5vw, 72px);
+      left: clamp(16px, 5vw, 80px);
+      right: 16px;
+      margin: 0;
+      color: white;
+      font: 600 clamp(2rem, 8.5vw, 2.5rem)/1.12 var(--font-heading);
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    @media (min-width: 768px) {
+      .landing-hero h1 { font-size: clamp(2.75rem, 6.25vw, 3.5rem); line-height: 1.08; }
+    }
+    @media (min-width: 1024px) {
+      .landing-hero h1 { font-size: clamp(3.5rem, 5.47vw, 4.5rem); line-height: 1.05; }
+    }
+    .landing-hero-image {
+      display: block;
+      width: 100%;
+      height: 80vh;
+      height: 80svh;
+      object-fit: cover;
+      object-position: center;
+    }
+    .nu-header { background-color: #fff; color: #000; }
+    .body-style-option[aria-pressed="true"] { color: var(--brand-red, #c41219); }
+    .body-style-option[aria-pressed="true"] .body-style-icon-black { display: none; }
+    .body-style-option[aria-pressed="true"] .body-style-icon-red { display: block; }
+    @media (max-width: 767px) {
+      .mobile-search { position: absolute; z-index: 5; top: 56px; left: 16px; right: 16px; max-width: none; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 180ms ease, transform 180ms ease, visibility 180ms; }
+      .nu-header.mobile-search-open .mobile-search { opacity: 1; visibility: visible; transform: translateY(0); }
+    }
+    .nu-explore { background-color: var(--brand-red, #c41219); color: #fff; }
+    .explore-menu[open] summary { text-decoration: underline; text-underline-offset: 5px; }
+    .explore-menu[open] summary i { transform: translateY(2px) rotate(225deg); }
+    .explore-panel { position: fixed; max-width: calc(100vw - 24px); overflow: auto; }
+    .explore-panel > button::after { content: "›"; color: #687276; }
+    .model-panel { display: grid; width: 38rem; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 16px 10px; }
+    .model-panel h3 { padding: 6px 12px 10px; font-size: 14px; }
+    @media (max-width: 600px) {
+      .model-panel { grid-template-columns: repeat(2,minmax(0,1fr)); row-gap: 12px; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Sticky Two-Tier Header (Spinny-style layout in NU light black & red theme) -->
+    <header class="sticky top-0 z-40 nu-header">
+      <!-- Top Row -->
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 pb-3 md:h-20 md:flex md:justify-between md:gap-gutter-md md:pb-0">
+        <div class="col-start-1 row-start-1 flex min-h-14 min-w-0 items-center gap-1 md:gap-gutter-md">
+          <a href="#" class="flex items-center shrink-0 rounded bg-white px-1.5 py-1" aria-label="NU by Nippon Home">
+            <img src="/assets/images/nu-by-nippon.png" width="528" height="265" alt="NU by Nippon" class="h-8 md:h-9 w-auto object-contain">
+          </a>
+
+          <!-- City Pill -->
+          <select aria-label="City" class="hidden md:block text-black rounded-full border-light-outline-variant py-2 pl-2 pr-7 text-label-md md:pl-4">
+            {["Bengaluru", "Mumbai", "Delhi NCR", "Hyderabad", "Pune", "Chennai"].map(city => <option>{city}</option>)}
+          </select>
+
+
+        </div>
+
+          <!-- Header Search Pill -->
+          <form role="search" onsubmit="event.preventDefault();" class="mobile-search col-span-2 row-start-2 min-w-0 flex items-center flex-1 md:max-w-xs px-3.5 py-2 rounded-full bg-white border border-light-outline-variant focus-within:border-black">
+            <span class="material-symbols-outlined text-title-md text-black pr-2" aria-hidden="true">search</span>
+            <input type="search" aria-label="Search cars by year, make, or model" placeholder="Search by year, make or model" class="w-full border-0 bg-transparent p-0 font-body text-body-md text-black placeholder:text-black focus:ring-0">
+          </form>
+        <div class="col-start-2 row-start-1 justify-self-end flex items-center gap-gutter-sm md:gap-gutter-lg shrink-0">
+          <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-gutter-lg">
+            {Object.entries(navigation).map(([label, links]) => (
+              <details name="header-menu" class="relative">
+                <summary class="cursor-pointer list-none text-label-lg">{label} ▾</summary>
+                <div class="header-panel">
+                  {links.map(([text, href]) => <a href={href}>{text}</a>)}
+                </div>
+              </details>
+            ))}
+          </nav>
+
+          <div class="flex items-center md:gap-gutter-lg">
+            <button type="button" aria-label="Shortlisted cars" class="w-11 h-11 md:w-auto md:h-auto justify-center flex flex-col items-center gap-gutter-xs hover:underline">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">favorite</span>
+              <span class="hidden md:inline font-label text-label-sm" data-design-text-token="label-sm">Shortlisted</span>
+            </button>
+
+            <a href={import.meta.env.PUBLIC_WEB_APP_URL || "http://localhost:3000"} aria-label="Account" class="w-11 h-11 md:w-auto md:h-auto justify-center flex flex-col items-center gap-gutter-xs hover:underline">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">account_circle</span>
+              <span class="hidden md:inline font-label text-label-sm" data-design-text-token="label-sm">Account</span>
+            </a>
+
+            <details name="header-menu" class="relative lg:hidden">
+              <summary aria-label="Navigation menu" class="list-none cursor-pointer w-11 h-11 grid place-items-center border rounded"><span class="material-symbols-outlined">menu</span></summary>
+              <nav aria-label="Mobile navigation" class="absolute right-0 z-10 w-44 grid gap-3 rounded border bg-white text-black p-4 shadow-md">
+                {Object.entries(navigation).map(([label, links]) => (
+                  <details>
+                    <summary class="cursor-pointer">{label}</summary>
+                    <div class="grid gap-2 pl-3 pt-2">{links.map(([text, href]) => <a href={href}>{text}</a>)}</div>
+                  </details>
+                ))}
+              </nav>
+            </details>
+            <button type="button" class="mobile-search-toggle hidden w-10 h-11 items-center justify-center" aria-label="Open search" aria-expanded="false"><span class="material-symbols-outlined">search</span></button>
+            <div class="hidden xl:flex flex-col items-start pl-gutter-sm border-l border-light-outline-variant">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Call us at</span>
+              <span class="font-title text-title-md tabular-nums" data-design-text-token="title-md">727-727-7275</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Second Row: Explore By Sub-Nav -->
+      <div class="nu-explore border-t border-white/15">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin h-10 md:h-11 flex items-center justify-start lg:justify-center gap-gutter-md md:gap-gutter-xl overflow-x-auto">
+          <span class="font-label text-label-md shrink-0" data-design-text-token="label-md">Explore By</span>
+          {Object.entries(explore).map(([label, choices]) => (
+            <details name="header-menu" class="explore-menu shrink-0">
+              <summary><span>{label}</span><i aria-hidden="true"></i></summary>
+              <div class:list={["header-panel", "explore-panel", {"model-panel": label === "Make and Model"}]}>
+                {label === "Make and Model" ? Object.entries(models).map(([make, cars]) => (
+                  <section>
+                    <h3>{make}</h3>
+                    {cars.map(car => <button type="button" data-choice={make + " " + car} aria-pressed="false">{car}</button>)}
+                  </section>
+                )) : choices.map(choice => <button type="button" data-choice={choice} aria-pressed="false">{choice}</button>)}
+              </div>
+            </details>
+          ))}
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="landing-hero" aria-label="NU by Nippon">
+        <h1 data-hero-message aria-live="polite">New smiles<br />start with NU</h1>
+        <img class="landing-hero-image is-active" src="/assets/images/hero-landing.webp" fetchpriority="high" decoding="async" alt="Two smiling people reflected in a car’s rearview mirror" width="2172" height="724">
+        <img class="landing-hero-image" src="/assets/images/hero2.webp" loading="eager" decoding="async" alt="Four friends sharing a happy moment through a car window" width="1920" height="640">
+      </section>
+
+      <!-- The NU Process: 3 Steps with Custom Illustrations -->
+      <section class="text-center bg-light-surface-container-low border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-14">
+          <div class="flex flex-col items-center gap-gutter-md mb-10">
+            <div class="max-w-2xl">
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">How NU makes used feel brand new</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Three transparent steps from rigorous Nippon inspection to your driveway—with zero hidden surprises.</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+            <!-- Step 1: 200+ Checkpoints -->
+            <figure>
+              <img src="/assets/images/nippon_certification.png" alt="Nippon technician inspecting a car beside a certification checklist" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-contain">
+              <figcaption class="mt-4 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">200+ Checkpoints</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Nippon-certified inspection</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Every car passes 200+ mechanical, structural, flood, and odometer checks before it ever earns the NU seal.</p>
+              </figcaption>
+            </figure>
+
+            <!-- Step 2: Test Drive -->
+            <figure>
+              <img src="/assets/images/test-drive.png" alt="Driver preparing for a test drive with a NU representative" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-contain">
+              <figcaption class="mt-4 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Test Drive</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Drive on your own roads</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Book a free doorstep test drive or visit a NU Hub—take your time with zero dealer pressure or pushy sales talk.</p>
+              </figcaption>
+            </figure>
+
+            <!-- Step 3: Make Your New Car -->
+            <figure>
+              <img src="/assets/images/deliver.png" alt="Family driving home in a Nippon-certified car" loading="lazy" decoding="async" class="w-full aspect-[3/2] object-contain">
+              <figcaption class="mt-4 flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-primary" data-design-text-token="label-md">Make Your New Car</span>
+                <h3 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Drive home worry-free</h3>
+                <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Lock in fixed transparent pricing with instant loan approval, free RC transfer, 1-year warranty, and 5-day money back.</p>
+              </figcaption>
+            </figure>
+          </div>
+          <a href="#featured-cars" class="mt-8 inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-white transition-colors hover:bg-light-primary/90" data-design-text-token="label-lg">
+            <span>Find your Nippon-verified car</span>
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Nippon Verified Cars -->
+      <section id="featured-cars" class="bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-section">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8">
+            <div>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Featured Nippon Verified cars</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Handpicked, inspection-certified cars in Bengaluru with fixed no-haggle pricing.</p>
+            </div>
+
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
+            <!-- Car 1 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="suv auto" class="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2022 Hyundai Creta SX" class="w-full h-full object-contain p-[5px]">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Festive Offer</span>
+                <button type="button" aria-label="Save 2022 Hyundai Creta SX" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2022 Creta</h3>
+                    <div class="flex items-baseline gap-gutter-xs shrink-0">
+                      <span class="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹13.80L</span>
+                      <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹13.45 L</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">SX (O)</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹22,490/m*</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">24.8K km</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Auto</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA01</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
+                    <span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">Indiranagar</span>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-sm text-nu-red" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                    <span>Nippon Assured</span>
+                  </span>
+                </div>
+
+                <footer class="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
+                  <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Pre-fitted upgrades · 200-Pt Check</span>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Car 2 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="auto" class="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2021 Honda City ZX" class="w-full h-full object-contain p-[5px]">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Festive Offer</span>
+                <button type="button" aria-label="Save 2021 Honda City ZX" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2021 City</h3>
+                    <div class="flex items-baseline gap-gutter-xs shrink-0">
+                      <span class="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹11.55L</span>
+                      <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹11.20 L</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ZX CVT</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹18,740/m*</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">31.2K km</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Auto</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA03</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
+                    <span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">Whitefield</span>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-sm text-nu-red" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                    <span>Nippon Assured</span>
+                  </span>
+                </div>
+
+                <footer class="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
+                  <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">1-Year Warranty · Free RC</span>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Car 3 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="under11" class="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2023 Maruti Baleno Alpha" class="w-full h-full object-contain p-[5px]">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Ends today</span>
+                <button type="button" aria-label="Save 2023 Maruti Baleno Alpha" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2023 Baleno</h3>
+                    <div class="flex items-baseline gap-gutter-xs shrink-0">
+                      <span class="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹8.40L</span>
+                      <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8.15 L</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Alpha</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹13,620/m*</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14.5K km</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA05</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
+                    <span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">HSR Layout</span>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-sm text-light-primary" aria-hidden="true">sell</span>
+                    <span>Budget</span>
+                  </span>
+                </div>
+
+                <footer class="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
+                  <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">auto_awesome</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Pre-fitted upgrades · Nippon Checked</span>
+                </footer>
+              </div>
+            </article>
+
+            <!-- Car 4 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-category="under11 suv" class="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
+              <div class="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2022 Tata Nexon XZ+" class="w-full h-full object-contain p-[5px]">
+                <span class="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Festive Offer</span>
+                <button type="button" aria-label="Save 2022 Tata Nexon XZ+" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-light-surface text-light-on-surface flex items-center justify-center border border-light-outline-variant hover:text-light-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite_border</span>
+                </button>
+              </div>
+              <div class="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
+                <div class="flex flex-col gap-gutter-xs">
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <h3 class="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2022 Nexon</h3>
+                    <div class="flex items-baseline gap-gutter-xs shrink-0">
+                      <span class="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹10.95L</span>
+                      <span class="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹10.65 L</span>
+                    </div>
+                  </div>
+                  <div class="flex items-center justify-between gap-gutter-xs">
+                    <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">XZ+</span>
+                    <span class="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹17,810/m*</span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">28.1K km</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
+                  <span class="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA04</span>
+                </div>
+
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <div class="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
+                    <span class="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <span class="font-label text-label-sm truncate" data-design-text-token="label-sm">Koramangala</span>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
+                    <span class="material-symbols-outlined text-label-sm text-nu-red" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">verified</span>
+                    <span>Nippon Assured</span>
+                  </span>
+                </div>
+
+                <footer class="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
+                  <span class="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">200-Pt Report · 5-Day Return</span>
+                </footer>
+              </div>
+            </article>
+          </div>
+          <div class="my-10 text-center">
+            <h3 class="font-headline text-headline-sm text-light-on-surface">A car for every kind of journey</h3>
+            <p class="mt-2 font-body text-body-md text-light-on-surface-variant">Explore trusted options by body style, then find the right fit for you.</p>
+          </div>
+          <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto" role="group" aria-label="Browse by body style">
+              {[
+                ["sedan", "Sedan", 38],
+                ["hatchback", "Hatchback", 52],
+                ["suv", "SUV", 67],
+                ["muv", "MUV", 24],
+              ].map(([style, label, count]) => (
+                <button type="button" class="body-style-option flex min-w-16 flex-col items-center gap-2 bg-transparent px-4 py-3 text-light-on-surface transition-colors" data-body-style={style} aria-pressed="false">
+                  <span class="relative grid h-16 w-20 place-items-center" aria-hidden="true">
+                    <img class="body-style-icon body-style-icon-black absolute inset-0 h-full w-full object-contain" src={`/assets/icons/car_type/${style}_black.png`} alt="">
+                    <img class="body-style-icon body-style-icon-red absolute inset-0 hidden h-full w-full object-contain" src={`/assets/icons/car_type/${style}_red.png`} alt="">
+                  </span>
+                  <span class="font-label text-label-md">{label}</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant">{count} cars</span>
+                </button>
+              ))}
+            </div>
+          <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl bg-[#f4f4f4] p-4 md:p-5">
+            {[
+              ["2022 Creta", "₹13.45 L", "1.2k"],
+              ["2021 City", "₹11.20 L", "980"],
+              ["2023 Baleno", "₹8.15 L", "1.6k"],
+              ["2022 Nexon", "₹10.65 L", "870"],
+            ].map(([model, price, impressions]) => (
+              <article class="relative flex min-h-52 flex-col overflow-hidden rounded-2xl bg-white p-4">
+                <img src="/assets/images/test_car.avif" alt={model} class="h-28 w-full object-contain p-[5px]">
+                <div class="mt-auto pt-3">
+                  <h3 class="font-headline text-title-md text-light-on-surface">{model}</h3>
+                  <p class="mt-1 font-title text-title-md text-light-on-surface">{price} <span class="font-body text-body-sm text-light-on-surface-variant">landed price</span></p>
+                  <p class="mt-1 inline-flex items-center gap-1 font-body text-body-sm text-light-on-surface-variant"><span class="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>{impressions} impressions</p>
+                </div>
+              </article>
+            ))}
+          </div>
+          <div class="mt-8 text-center">
+            <p class="font-body text-body-md text-light-on-surface-variant">Explore Nippon-verified cars trusted by thousands of families over the past two decades.</p>
+            <a id="body-style-cta" href="#featured-cars" class="mt-4 inline-flex items-center justify-center rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-white transition-colors hover:bg-light-primary/90">Explore Sedan</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- NU Benefits -->
+      <section id="nu-benefits" class="bg-light-surface border-b border-light-outline-variant">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-section">
+          <div class="flex flex-wrap items-center gap-gutter-md mb-8">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">NU Benefits</h2>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary/10 text-light-primary border border-light-primary/20 font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <span>Nippon Assured</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">savings</span>
+              <span>Budget</span>
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 md:gap-gutter-md">
+            <!-- Benefit 1: 1-Year Warranty -->
+            <article class="flex flex-col items-center justify-between text-center p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant min-h-[200px] md:min-h-[232px]">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">1-year<br>warranty</h3>
+                <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Nippon promise</p>
+              </div>
+              <div class="mt-4 w-16 h-16 flex items-center justify-center" aria-hidden="true">
+                <img src="/assets/icons/warranty.svg" alt="" class="w-16 h-16" loading="lazy">
+              </div>
+            </article>
+
+            <!-- Benefit 2: 5-Day Money Back -->
+            <article class="flex flex-col items-center justify-between text-center p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant min-h-[200px] md:min-h-[232px]">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">5-day<br>money back</h3>
+                <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Love it or return it!</p>
+              </div>
+              <div class="mt-4 w-16 h-16 flex items-center justify-center" aria-hidden="true">
+                <img src="/assets/icons/money-back.svg" alt="" class="w-16 h-16" loading="lazy">
+              </div>
+            </article>
+
+            <!-- Benefit 3: 30-Day Exchange -->
+            <article class="flex flex-col items-center justify-between text-center p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant min-h-[200px] md:min-h-[232px]">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">30-day<br>exchange</h3>
+                <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Swap it anytime</p>
+              </div>
+              <div class="mt-4 w-16 h-16 flex items-center justify-center" aria-hidden="true">
+                <img src="/assets/icons/exchange.svg" alt="" class="w-16 h-16" loading="lazy">
+              </div>
+            </article>
+
+            <!-- Benefit 4: 1 in 10 Make It -->
+            <article class="flex flex-col items-center justify-between text-center p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant min-h-[200px] md:min-h-[232px]">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">1 in 10<br>make the cut</h3>
+                <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Cherry-picked cars</p>
+              </div>
+              <div class="mt-4 w-16 h-16 flex items-center justify-center" aria-hidden="true">
+                <img src="/assets/icons/cherry-picked.svg" alt="" class="w-16 h-16" loading="lazy">
+              </div>
+            </article>
+
+            <!-- Benefit 5: Quality Assured -->
+            <article class="flex flex-col items-center justify-between text-center p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant min-h-[200px] md:min-h-[232px]">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-md text-light-on-surface leading-snug" data-design-text-token="title-md">Quality<br>assured</h3>
+                <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">200-pt refurbished</p>
+              </div>
+              <div class="mt-4 w-16 h-16 flex items-center justify-center" aria-hidden="true">
+                <img src="/assets/icons/quality-assured.svg" alt="" class="w-16 h-16" loading="lazy">
+              </div>
+            </article>
+
+            <!-- Benefit 6: Buyback Guarantee (Budget: Not included) -->
+            <article class="relative flex flex-col items-center justify-between text-center p-5 rounded-lg bg-light-surface-container border border-light-outline-variant min-h-[200px] md:min-h-[232px]">
+              <div class="flex flex-col gap-1.5">
+                <h3 class="font-headline text-title-md text-light-on-surface-variant leading-snug" data-design-text-token="title-md">Buyback<br>guarantee</h3>
+                <p class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Assured resale value</p>
+              </div>
+              <div class="mt-3 w-14 h-14 flex items-center justify-center opacity-60" aria-hidden="true">
+                <img src="/assets/icons/buyback.svg" alt="" class="w-14 h-14" loading="lazy">
+              </div>
+              <span class="mt-2 inline-flex items-center px-2.5 py-0.5 rounded bg-light-outline-variant text-light-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Not on Budget</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nippon Verification Spotlight (3 Pillars) -->
+      <section id="nippon-verification" class="bg-light-surface text-light-on-surface">
+        <div class="max-w-5xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-section flex flex-col items-center text-center gap-gutter-lg">
+          <div class="flex max-w-3xl flex-col items-center gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-3 py-1 text-light-on-primary">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <span class="font-label text-label-md">The Nippon Standard</span>
+            </span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Before you buy, check your car’s Nippon certification</h2>
+            <p class="font-body text-body-lg text-light-on-surface-variant text-pretty">Watch our standardisation process, then browse Nippon-certified cars and check the inspection standards behind your next choice.</p>
+          </div>
+          <div class="w-full max-w-4xl overflow-hidden rounded-xl border border-light-outline-variant bg-black shadow-md">
+            <iframe class="block aspect-video w-full" src="https://www.youtube-nocookie.com/embed/W_D21_GLTck" title="NU by Nippon vehicle standardisation process" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <a href="#featured-cars" class="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-on-primary-container">
+            <span>Check Nippon-certified cars</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- How Buying Works -->
+
+
+      <!-- Verified Buyer Stories & Sell CTA -->
+      <section class="bg-light-surface">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-section">
+          <div class="mx-auto mb-8 max-w-2xl text-center">
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Trusted by 18,000+ car buyers</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Real ownership stories from drivers across Bengaluru, Mumbai, and Delhi NCR.</p>
+          </div>
+
+          <div class="testimonial-viewport mb-12" aria-label="Customer stories"><div class="testimonial-track grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            {[
+              ["/assets/images/nu_smile/nu_smile1.webp", "Rohan Kulkarni", "Bengaluru · 2022 Hyundai Creta", "The honest inspection made choosing my Creta easy."],
+              ["/assets/images/nu_smile/nu-smile2.avif", "Meera Nair", "Mumbai · 2021 Honda City", "Fixed pricing and doorstep delivery made the whole experience stress-free."],
+              ["/assets/images/nu_smile/nu_smile3.jpeg", "Siddharth Verma", "Gurugram · 2022 Tata Nexon", "The warranty and money-back promise gave my family confidence."],
+            ].map(([image, name, details, quote]) => (
+              <article class="relative flex aspect-[9/16] flex-col justify-end overflow-hidden rounded-2xl bg-light-surface-container-low text-white shadow-md">
+                <img src={image} alt={`Happy NU customer, ${name}`} loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-b from-black/45 via-transparent to-black/80"></div>
+                <div class="relative z-10 flex flex-col gap-2 p-5 md:p-6">
+                  <h3 class="font-headline text-title-lg">{name}</h3>
+                  <p class="font-label text-label-sm text-white/80">{details}</p>
+                  <p class="font-body text-body-md text-pretty">“{quote}”</p>
+                </div>
+              </article>
+            ))}
+          </div></div>
+
+          <div class="mt-12 border-t border-light-outline-variant pt-8">
+            <div class="mx-auto mb-6 max-w-2xl text-center">
+              <h3 class="font-headline text-headline-md text-light-on-surface">Frequently asked questions</h3>
+              <p class="mt-2 font-body text-body-md text-light-on-surface-variant">What to know before choosing a Nippon-certified car.</p>
+            </div>
+            <div class="mx-auto max-w-3xl divide-y divide-light-outline-variant">
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">What does the Nippon inspection cover?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">Each car is checked across 200+ points, including mechanical and structural condition, flood damage, and odometer history.</p>
+              </details>
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I test drive a car before buying?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">Yes. Book a doorstep test drive and try the car on your own roads, or visit a NU Hub.</p>
+              </details>
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">What warranty and return cover comes with a car?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">NU listings include a 1-year warranty and a 5-day money-back return, as described in the vehicle listing.</p>
+              </details>
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Are the listed prices fixed?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">The page describes NU pricing as fixed and transparent, with no haggling or hidden fees. Free RC transfer is included.</p>
+              </details>
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I see the inspection report before I decide?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">Yes. Each featured listing includes Nippon inspection information, and you can review the car’s report while comparing verified cars.</p>
+              </details>
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Is RC transfer included with the car?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">Free RC transfer is included, with NU handling the transfer process.</p>
+              </details>
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I get help with a car loan?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">The buying process includes loan support with instant approval, subject to eligibility and lender terms.</p>
+              </details>
+              <details class="group py-4">
+                <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Where can I test drive a NU car?<span class="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <p class="mt-3 font-body text-body-md text-light-on-surface-variant">Book a doorstep test drive or visit a NU Hub in your city.</p>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-primary text-white">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-12 grid grid-cols-1 md:grid-cols-4 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-md">
+          <img loading="lazy" decoding="async" src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" class="h-9 rounded bg-white px-2 py-1 w-auto object-contain self-start">
+          <p class="font-body text-body-md text-white/85" data-design-text-token="body-md">Nippon-verified pre-owned cars with 200-point inspection, fixed pricing, and 1-year warranty.</p>
+          <p class="font-mono text-mono-sm text-white/75" data-design-text-token="mono-sm">nubynippon.com</p>
+          <div class="flex items-center gap-3" role="group" aria-label="Social media">
+            <span aria-label="Instagram" title="Instagram" class="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
+            <span aria-label="Facebook" title="Facebook" class="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.7v8z"/></svg></span>
+            <span aria-label="YouTube" title="YouTube" class="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white"><svg viewBox="0 0 24 24" class="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.2V8.8l5.6 3.2z"/></svg></span>
+          </div>
+        </div>
+
+        <div class="hidden md:flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-white" data-design-text-token="title-md">Buy Cars</h4>
+          <a href="#featured-cars" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used SUVs</a>
+          <a href="#featured-cars" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Sedans</a>
+          <a href="#featured-cars" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Hatchbacks</a>
+          <a href="#featured-cars" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Car Finance</a>
+        </div>
+
+        <div class="hidden md:flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-white" data-design-text-token="title-md">Nippon Assurance</h4>
+          <a href="#nippon-verification" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">200-Point Inspection</a>
+          <a href="#nippon-verification" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">1-Year Warranty</a>
+          <a href="#nippon-verification" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">5-Day Money Back</a>
+          <a href="#nippon-verification" class="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Free RC Transfer</a>
+        </div>
+
+        <div class="hidden md:flex flex-col gap-gutter-sm">
+          <h4 class="font-headline text-title-md text-white" data-design-text-token="title-md">Cities</h4>
+          <span class="font-body text-body-md text-white/80" data-design-text-token="body-md">Bengaluru · Mumbai · Delhi NCR</span>
+          <span class="font-body text-body-md text-white/80" data-design-text-token="body-md">Hyderabad · Pune · Chennai</span>
+        </div>
+      </div>
+      <div class="border-t border-white/25">
+        <div class="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-5 flex flex-wrap items-center justify-between gap-gutter-md">
+          <p class="font-label text-label-sm text-white/80" data-design-text-token="label-sm">© 2026 NU by Nippon. All rights reserved.</p>
+          <p class="hidden md:block font-label text-label-sm text-white/80" data-design-text-token="label-sm">Privacy Policy · Terms of Service</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script is:inline>
+    const header = document.querySelector("header.sticky");
+    const heroImages = [...document.querySelectorAll(".landing-hero-image")];
+    const heroMessage = document.querySelector("[data-hero-message]");
+    const heroSlides = [
+      { image: "/assets/images/hero-landing.webp", alt: "Two smiling people reflected in a car’s rearview mirror", message: "New smiles<br>start with NU" },
+      { image: "/assets/images/hero2.webp", alt: "Four friends sharing a happy moment through a car window", message: "Every journey<br>brings us closer" },
+      { image: "/assets/images/hero3.webp", alt: "A dog enjoying the breeze from a red car on a tree-lined road", message: "Bring everyone<br>along for the ride" },
+    ];
+    heroSlides.slice(2).forEach(slide => { const preload = new Image(); preload.src = slide.image; });
+    let activeHeroSlide = 0;
+    let activeHeroImage = 0;
+    window.setInterval(() => {
+      if (document.hidden) return;
+      activeHeroSlide = (activeHeroSlide + 1) % heroSlides.length;
+      activeHeroImage = 1 - activeHeroImage;
+      const slide = heroSlides[activeHeroSlide];
+      const incomingImage = heroImages[activeHeroImage];
+      const outgoingImage = heroImages[1 - activeHeroImage];
+      incomingImage.classList.remove("is-active");
+      incomingImage.src = slide.image;
+      incomingImage.alt = slide.alt;
+      heroMessage.style.opacity = "0";
+      requestAnimationFrame(() => {
+        incomingImage.classList.add("is-active");
+        outgoingImage.classList.remove("is-active");
+        window.setTimeout(() => {
+          heroMessage.innerHTML = slide.message;
+          heroMessage.style.opacity = "1";
+        }, 250);
+      });
+    }, 3000);
+    const testimonialTrack = document.querySelector(".testimonial-track");
+    const mobileTestimonials = window.matchMedia("(max-width: 767px)");
+    let testimonialIndex = 0;
+    window.setInterval(() => {
+      if (!testimonialTrack || !mobileTestimonials.matches || document.hidden) return;
+      const testimonialCount = testimonialTrack.children.length;
+      testimonialIndex = (testimonialIndex + 1) % testimonialCount;
+      testimonialTrack.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+    }, 3500);
+    mobileTestimonials.addEventListener("change", () => {
+      testimonialIndex = 0;
+      if (testimonialTrack) testimonialTrack.style.transform = "translateX(0)";
+    });
+    const searchToggle = header.querySelector(".mobile-search-toggle");
+    const bodyStyleOptions = document.querySelectorAll(".body-style-option");
+    if (bodyStyleOptions.length) {
+      bodyStyleOptions[0].setAttribute("aria-pressed", "true");
+      document.querySelector("#body-style-cta").textContent = `Explore ${bodyStyleOptions[0].querySelector(".font-label").textContent}`;
+    }
+    bodyStyleOptions.forEach(option => {
+      option.addEventListener("click", () => {
+        const isSelected = option.getAttribute("aria-pressed") !== "true";
+        document.querySelectorAll(".body-style-option").forEach(item => item.setAttribute("aria-pressed", String(item === option && isSelected)));
+        document.querySelector("#body-style-cta").textContent = isSelected ? `Explore ${option.querySelector(".font-label").textContent}` : "Explore cars";
+      });
+    });
+    searchToggle.addEventListener("click", () => {
+      const isOpen = header.classList.toggle("mobile-search-open");
+      searchToggle.setAttribute("aria-expanded", String(isOpen));
+      searchToggle.setAttribute("aria-label", isOpen ? "Close search" : "Open search");
+      if (isOpen) header.querySelector('.mobile-search input').focus();
+    });
+    function positionExplorePanel() {
+      const menu = header.querySelector(".explore-menu[open]");
+      if (!menu) return;
+      const panel = menu.querySelector(".explore-panel");
+      const left = menu.getBoundingClientRect().left;
+      const top = header.getBoundingClientRect().bottom;
+      panel.style.left = Math.max(12, Math.min(left - 12, document.documentElement.clientWidth - panel.offsetWidth - 12)) + "px";
+      panel.style.top = top + "px";
+      panel.style.maxHeight = Math.max(80, window.innerHeight - top - 12) + "px";
+    }
+    header.addEventListener("toggle", positionExplorePanel, true);
+    header.addEventListener("scroll", positionExplorePanel, true);
+    window.addEventListener("resize", positionExplorePanel);
+    header.addEventListener("click", event => {
+      const choice = event.target.closest("[data-choice]");
+      if (!choice) return;
+      const menu = choice.closest("details");
+      const selected = choice.getAttribute("aria-pressed") !== "true";
+      menu.querySelectorAll("[data-choice]").forEach(item => item.setAttribute("aria-pressed", String(selected && item === choice)));
+      const label = menu.querySelector("summary span");
+      label.dataset.category ||= label.textContent;
+      label.textContent = selected ? choice.dataset.choice : label.dataset.category;
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    });
+    function closeHeaderMenus() {
+      header.querySelectorAll("details[open]").forEach(menu => { menu.open = false; });
+    }
+    document.addEventListener("click", event => {
+      if (!event.target.closest("header.sticky details") || event.target.closest("a")) closeHeaderMenus();
+    });
+    header.addEventListener("keydown", event => {
+      const menu = event.target.closest("details[open]");
+      if (event.key === "Escape" && menu) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      }
+    });
+    function filterCars(category, clickedBtn) {
+      document.querySelectorAll('.filter-chip').forEach(function (btn) {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.classList.remove('bg-light-secondary', 'text-light-on-secondary');
+        btn.classList.add('border', 'border-light-outline-variant', 'bg-light-surface', 'text-light-on-surface');
+      });
+      clickedBtn.setAttribute('aria-pressed', 'true');
+      clickedBtn.classList.remove('border', 'border-light-outline-variant', 'bg-light-surface', 'text-light-on-surface');
+      clickedBtn.classList.add('bg-light-secondary', 'text-light-on-secondary');
+
+      document.querySelectorAll('.car-card').forEach(function (card) {
+        var cats = card.getAttribute('data-category') || '';
+        if (category === 'all' || cats.indexOf(category) !== -1) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    }
+  </script>
+
+
+</body></html>
