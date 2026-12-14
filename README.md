@@ -1,12 +1,7 @@
-# NU-frontend
+# NU frontend
 
-Frontend workspace for the NU by Nippon landing page and web application.
+The NU by Nippon landing page is an Astro app. Add future application pages under `src/pages/`.
 
-## Run both applications
+Run `npm ci` and `npm run dev` to start the app at http://localhost:4321.
 
-```bash
-npm install
-npm run dev
-```
-
-The landing page runs at `http://localhost:4321` and the web application runs at `http://localhost:3000`.
+For Vercel, use the directory containing this README as the project root. The Astro build command is `npm run build` and the output directory is `dist`.

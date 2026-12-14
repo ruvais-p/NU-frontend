@@ -1,0 +1,21 @@
+.saveCar{background:white;border:1px solid #ddd;border-radius:50%;width:36px;height:36px;color:#ad151c;font-size:24px;display:grid;place-items:center;line-height:1;position:absolute;top:10px;right:10px}.authDialog{margin:auto;border-radius:14px;padding:24px;width:min(90vw,360px);border:1px solid #ddd}.authDialog::backdrop{background:#1118}.authDialog h2{font-size:24px;margin-bottom:15px}.authDialog input{display:block;border:1px solid #bbb;border-radius:8px;width:100%;padding:10px;margin:6px 0}.authDialog button{padding:8px;border:1px solid #ddd;border-radius:6px;margin:4px}.notice{position:fixed;bottom:12px;left:12px;background:white;padding:8px;z-index:40}
+
+.public-layout { display:flex; flex-direction:column; min-height:100vh; min-height:100dvh; }
+.public-layout > footer { margin-top:auto; }
+
+.authDialog.otpDialog { width:min(92vw,420px); max-height:min(92dvh,760px); overflow-y:auto; padding:0; border:1px solid #e8e4e3; border-radius:18px; background:#fff; box-shadow:0 24px 80px rgb(16 24 40 / 24%); color:#171719; }
+.otpDialog::backdrop { background:rgb(7 25 32 / 62%); backdrop-filter:blur(3px); }
+.otpIllustration { display:block; width:100%; height:clamp(155px,34vh,245px); object-fit:cover; object-position:center 44%; background:#111; }
+.otpForm { display:grid; gap:12px; padding:22px clamp(20px,6vw,30px) 24px; }
+.otpEyebrow { color:#a51430; font-size:11px; font-weight:700; letter-spacing:.11em; }
+.otpForm h2 { margin:0; font-size:clamp(22px,6vw,27px); line-height:1.2; }
+.otpDescription { margin:0; color:#625e5c; font-size:14px; line-height:1.5; }
+.otpForm label { display:grid; gap:6px; margin-top:4px; font-size:13px; font-weight:600; }
+.otpForm input { min-height:48px; margin:0!important; padding:11px 13px!important; font:inherit; letter-spacing:normal; }
+.otpForm input#otp-code { text-align:center; font-size:22px; font-weight:700; letter-spacing:.4em; }
+.otpForm button { min-height:46px; margin:0!important; border-radius:8px!important; font:600 14px Inter,Arial,sans-serif; }
+.otpForm .otpPrimary { border:1px solid #a51430; background:#a51430; color:white; }
+.otpForm .otpPrimary:hover { background:#861027; }
+.otpForm .otpResend,.otpForm .otpCancel { border:1px solid #e3dfdd; background:white; color:#333; }
+.otpMessage { margin:0; padding:9px 11px; border-radius:7px; background:#fff1f0; color:#a51430; font-size:13px; }
+.otpPrivacy { color:#77716e; text-align:center; font-size:11px; }

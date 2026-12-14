@@ -1,11 +1,23 @@
 {
   "name": "nu-frontend",
   "private": true,
-  "workspaces": ["landing", "web"],
+  "type": "module",
   "scripts": {
-    "dev": "bash dev.sh",
-    "dev:landing": "npm run dev -w landing",
-    "dev:web": "npm run dev -w web",
-    "build": "npm run build --workspaces"
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "preview": "next start",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@types/node": "^22.19.15",
+    "@types/react": "^19.2.14",
+    "next": "^16.2.7",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/forms": "^0.5.11",
+    "tailwindcss": "^3.4.19"
   }
 }
