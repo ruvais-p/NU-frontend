@@ -107,6 +107,10 @@ export default function Catalogue({filters:f,results,recommendations,query}:Prop
  }
  const chips=Array.from(params).filter(([k])=>k!=='sort'&&k!=='page'&&k!=='limit');
  const suggestionPool=recommendations?.items||[];
+ // Read offers from the current catalogue rather than local browsing history.
+ const recentListings=recentCars.map(car=>({
+   ...car, biddingAmount:suggestionPool.find(item=>item.id===car.id)?.biddingAmount
+ }));
  const suggested=suggestionPool.filter(car=>!list.items.some(current=>current.id===car.id)).slice(0,8);
  const focusFilter=(id:string)=>{
    if(window.matchMedia('(max-width:760px)').matches)setOpen(true);
@@ -132,7 +136,7 @@ export default function Catalogue({filters:f,results,recommendations,query}:Prop
  <p id="count" role="status">{error|| (loading?'Updating results…':list.total?list.total+' matching demo '+(list.total===1?'car':'cars'):'No matching cars. Remove a filter to broaden your search.')}</p>
  {!error&&<Cards cars={list.items}/>}
  <section className="car-alert" aria-labelledby="car-alert-title"><div className="alert-intro"><img className="alert-illustration" src="/assets/images/car-alert-illustration.png" alt=""/><h2 id="car-alert-title">Do you wish to set up an alert?</h2></div><div className="alert-form-area"><form className="alert-form" onSubmit={e=>{e.preventDefault();setAlertMessage('Alert sign-up is coming soon.');}}><label className="visually-hidden" htmlFor="alert-phone">Enter your mobile number</label><input id="alert-phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,16}" required placeholder="Enter your mobile number" value={alertPhone} onChange={e=>{setAlertPhone(e.target.value);setAlertMessage('');}}/><button type="submit">Notify me</button></form><p className="alert-description">We’ll notify you when similar cars are added to our inventory.</p><p className="alert-consent">By continuing, you agree to NU by Nippon’s <a href="/#terms">Terms</a> and <a href="/#privacy">Privacy Policy</a>.</p>{alertMessage&&<p className="alert-feedback" role="status">{alertMessage}</p>}</div></section>
- </section></div><CarCarousel title="You Might Like" cars={suggested.length?suggested:suggestionPool.slice(0,8)}/>{recentCars.length>0&&<CarCarousel title="Recently Viewed Cars" cars={recentCars}/>}
+ </section></div><CarCarousel title="You Might Like" cars={suggested.length?suggested:suggestionPool.slice(0,8)}/>{recentCars.length>0&&<CarCarousel title="Recently Viewed Cars" cars={recentListings}/>}
  <section className="catalogue-stories" aria-labelledby="catalogue-stories-title">
   <div className="catalogue-section-intro"><h2 id="catalogue-stories-title">Trusted by 18,000+ car buyers</h2><p>Real ownership stories from drivers across Bengaluru, Mumbai, and Delhi NCR.</p></div>
   <div className="catalogue-story-grid" role="region" aria-label="Customer stories" tabIndex={0}>

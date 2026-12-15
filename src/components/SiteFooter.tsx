@@ -5,7 +5,7 @@ export function SiteFooter() {
         <div className="col-span-2 md:col-span-1 flex flex-col gap-gutter-md">
           <img loading="lazy" decoding="async" src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" className="h-9 rounded bg-white px-2 py-1 w-auto object-contain self-start"/>
           <p className="font-body text-body-md text-white/85" data-design-text-token="body-md">Nippon-verified pre-owned cars with 200-point inspection, fixed pricing, and 1-year warranty.</p>
-          <p className="font-mono text-mono-sm text-white/75" data-design-text-token="mono-sm">nubynippon.com</p>
+          <p className="font-body text-label-sm text-white/75" data-design-text-token="label-sm">nubynippon.com</p>
           <div className="flex items-center gap-3" role="group" aria-label="Social media">
             <span aria-label="Instagram" title="Instagram" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
             <span aria-label="Facebook" title="Facebook" className="grid h-10 w-10 place-items-center rounded-full border border-white/35 text-white"><svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor" aria-hidden="true"><path d="M13.4 21v-8h2.7l.4-3.1h-3.1v-2c0-.9.3-1.5 1.6-1.5h1.7V3.6c-.3 0-1.3-.1-2.4-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V13h2.7v8z"/></svg></span>

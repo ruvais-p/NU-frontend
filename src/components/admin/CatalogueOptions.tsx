@@ -174,10 +174,14 @@ export function Settings({
   );
 }
 export function VehicleOptions({
+  stockLocked = false,
+  admin = false,
   record: r,
   choices: s,
   update,
 }: {
+  stockLocked?: boolean;
+  admin?: boolean;
   record: Record<string, any>;
   choices: Choices;
   update: (v: Record<string, any>) => void;
@@ -206,6 +210,7 @@ export function VehicleOptions({
         {title}
         <select
           required
+          disabled={key === "status" && stockLocked}
           value={selected || current}
           onChange={(e) =>
             update({
@@ -293,7 +298,11 @@ export function VehicleOptions({
         {select("owner", "Owner", s.owner)}
         {select("rto", "RTO", s.rto)}
         {select("city", "City", s.city)}
-        {select("status", "Availability", s.availability)}
+        {select(
+          "status",
+          "Availability",
+          s.availability.filter((v: string) => admin || v !== "Booked"),
+        )}
       </div>
       <div className={styles.equipment}>
         {picks("Safety", s.safety)}

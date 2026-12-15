@@ -1,12 +1,20 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState, type MouseEvent as ReactMouseEvent} from 'react';
+import {UserRound} from 'lucide-react';
+import {slug} from '../catalogue/api';
+import {PhoneVerification} from './PhoneVerification';
+import {useWishlist} from './Wishlist';
+
 const contactDigits = '918606086065';
 const contactNumber = '+91 ' + contactDigits.slice(2);
 const navigation = {
-  "Buy car": [["Browse all cars", "/used-cars"], ["How buying works", "/#how-it-works"]],
   "Sell car": [],
-  More: [["NU Benefits", "/#nu-benefits"], ["Nippon verification", "/#nippon-verification"]],
+  More: [
+    ["Browse all cars", "/used-cars"],
+    ["How buying works", "/#how-it-works"],
+    ["NU Benefits", "/#nu-benefits"],
+    ["Nippon verification", "/#nippon-verification"],
+  ],
 };
-import {slug} from "../catalogue/api";
 const years=[2024,2022,2020,2018,2016,2014,2012,2010], distances=[30000,50000,75000,100000,125000,150000];
 const models={Hyundai:['Creta','Grand i10'],Honda:['City'],'Maruti Suzuki':['Baleno','Ertiga'],Tata:['Nexon','Nexon EV'],Renault:['Kwid'],Toyota:['Innova Hycross'],Kia:['Sonet'],Volkswagen:['Virtus']};
 const explore = {
@@ -38,6 +46,18 @@ function HeaderIcon({name}:{name:'search'|'menu'|'favorite'}){
 }
 export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
  const root=useRef<HTMLElement>(null),input=useRef<HTMLInputElement>(null);
+ const {status} = useWishlist();
+ const [signIn, setSignIn] = useState(false);
+ function handleCustomerLink(event: ReactMouseEvent<HTMLAnchorElement>) {
+   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+   const {pathname} = event.currentTarget;
+   if (status === 'guest' && pathname === '/account') {
+     event.preventDefault();
+     setSignIn(true);
+   } else if (status === 'signedIn' && pathname === window.location.pathname) {
+     event.preventDefault();
+   }
+ }
  const contactDialog = useRef<HTMLDialogElement>(null);
  function contactButton(className:string, text=contactNumber) {
    return <button type="button" className={className} aria-haspopup="dialog" aria-controls="nu-contact" onClick={()=>contactDialog.current?.showModal()}>{text}</button>;
@@ -113,9 +133,13 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
             ))}
           </nav>
 
-          <div className="header-actions flex items-center md:gap-gutter-lg">
+          <div className="header-actions flex items-center md:gap-gutter-md">
             <button type="button" className="mobile-search-toggle flex md:hidden w-11 h-11 items-center justify-center" aria-controls="car-search" onClick={()=>setSearchOpen(!searchOpen)} aria-label={searchOpen?"Close search":"Open search"} aria-expanded={searchOpen}><HeaderIcon name="search"/></button>
-            <a href="/wishlist" aria-label="Shortlisted cars" className="flex flex-col items-center">
+            <a href="/account" aria-label="Account" onClick={handleCustomerLink} className="flex min-h-11 flex-col items-center justify-center hover:text-nu-red">
+              <UserRound size={20} strokeWidth={1.7} aria-hidden="true"/>
+              <span className="hidden md:inline font-label text-label-sm">Account</span>
+            </a>
+            <a href="/wishlist" aria-label="Shortlisted cars" onClick={handleCustomerLink} className="flex min-h-11 flex-col items-center justify-center hover:text-nu-red">
               <HeaderIcon name="favorite"/>
               <span className="hidden md:inline font-label text-label-sm" data-design-text-token="label-sm">Shortlisted</span>
             </a>
@@ -136,7 +160,7 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
 
             <div className="hidden xl:flex flex-col items-start pl-gutter-sm border-l border-light-outline-variant">
               <span className="font-label text-label-sm" data-design-text-token="label-sm">Contact us</span>
-              {contactButton("font-title text-title-md tabular-nums")}
+              {contactButton("font-body text-title-md tabular-nums")}
             </div>
           </div>
         </div>
@@ -161,6 +185,8 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
           ))}
         </div>
       </div>
+      {signIn && <PhoneVerification purpose="account" onCancel={() => setSignIn(false)}
+        onVerified={() => window.location.assign('/account')}/>}
       <dialog id="nu-contact" ref={contactDialog} className="nu-contact-dialog" aria-labelledby="nu-contact-title">
         <img className="nu-contact-image" src="/assets/images/nu-contact.png" width="1536" height="1024" loading="lazy" alt=""/>
         <div className="nu-contact-content">

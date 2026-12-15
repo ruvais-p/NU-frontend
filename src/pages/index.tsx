@@ -1,7 +1,9 @@
+import {ArrowRight, BadgeCheck, ChevronDown, Eye, MapPin, PiggyBank, ShieldCheck, Sparkles, Tag} from "lucide-react";
 import {SiteFooter} from "../components/SiteFooter";
 import {SiteHeader} from "../components/SiteHeader";
 import Head from "next/head";
 import Script from "next/script";
+import styles from "../styles/landing.module.css";
 import {SaveButton} from "../components/Wishlist";
 
 
@@ -17,17 +19,12 @@ export default function Home(){return <><Head>
   <meta property="og:title" content="NU by Nippon — Nippon-verified used cars"/>
   <meta property="og:description" content="Find your next car with Nippon’s 200+ point inspection, transparent pricing, and warranty support."/>
   <meta property="og:url" content="https://nubynippon.com/"/>
-  <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous"/>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap"/>
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet"/>
-  <link rel="stylesheet" href="/landing.css"/>
-</Head><div className="bg-light-surface text-light-on-surface font-body antialiased">
+</Head><div className={`${styles.page} bg-light-surface text-light-on-surface font-body antialiased`}>
   <div className="min-h-screen flex flex-col bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
 
     <SiteHeader/>
     <main className="flex-1">
-      <section className="landing-hero" aria-label="NU by Nippon">
+      <section className={styles.hero} aria-label="NU by Nippon">
         <h1 data-hero-message>New smiles<br />start with NU</h1>
         <img className="landing-hero-image is-active" src="/assets/images/hero-landing.webp" fetchPriority="high" decoding="async" alt="Two smiling people reflected in a car’s rearview mirror" width="2172" height="724"/>
         <img className="landing-hero-image" src="/assets/images/hero2.webp" loading="eager" decoding="async" alt="Four friends sharing a happy moment through a car window" width="1920" height="640"/>
@@ -76,7 +73,7 @@ export default function Home(){return <><Head>
           </div>
           <a href="#featured-cars" className="mt-8 inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-white transition-colors hover:bg-light-primary/90" data-design-text-token="label-lg">
             <span>Find your Nippon-verified car</span>
-            <span className="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            <ArrowRight size="1em" className="text-title-md" aria-hidden="true"/>
           </a>
         </div>
       </section>
@@ -106,7 +103,7 @@ export default function Home(){return <><Head>
                     <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2022 Creta</h3>
                     <div className="flex items-baseline gap-gutter-xs shrink-0">
                       <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹13.80L</span>
-                      <span className="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹13.45 L</span>
+                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹13.45 L</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-gutter-xs">
@@ -124,17 +121,17 @@ export default function Home(){return <><Head>
 
                 <div className="flex items-center justify-between gap-gutter-xs">
                   <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <span className="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
                     <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">Indiranagar</span>
                   </div>
                   <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <span className="material-symbols-outlined text-label-sm text-nu-red" style={{fontVariationSettings:"'FILL' 1"}} aria-hidden="true">verified</span>
+                    <BadgeCheck size="1em" className="text-label-sm text-nu-red" aria-hidden="true"/>
                     <span>Nippon Assured</span>
                   </span>
                 </div>
 
                 <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <span className="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">auto_awesome</span>
+                  <Sparkles size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
                   <span className="font-label text-label-sm" data-design-text-token="label-sm">Pre-fitted upgrades · 200-Pt Check</span>
                 </footer>
               </div>
@@ -153,7 +150,7 @@ export default function Home(){return <><Head>
                     <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2021 City</h3>
                     <div className="flex items-baseline gap-gutter-xs shrink-0">
                       <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹11.55L</span>
-                      <span className="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹11.20 L</span>
+                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹11.20 L</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-gutter-xs">
@@ -171,17 +168,17 @@ export default function Home(){return <><Head>
 
                 <div className="flex items-center justify-between gap-gutter-xs">
                   <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <span className="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
                     <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">Whitefield</span>
                   </div>
                   <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <span className="material-symbols-outlined text-label-sm text-nu-red" style={{fontVariationSettings:"'FILL' 1"}} aria-hidden="true">verified</span>
+                    <BadgeCheck size="1em" className="text-label-sm text-nu-red" aria-hidden="true"/>
                     <span>Nippon Assured</span>
                   </span>
                 </div>
 
                 <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <span className="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+                  <ShieldCheck size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
                   <span className="font-label text-label-sm" data-design-text-token="label-sm">1-Year Warranty · Free RC</span>
                 </footer>
               </div>
@@ -200,7 +197,7 @@ export default function Home(){return <><Head>
                     <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2023 Baleno</h3>
                     <div className="flex items-baseline gap-gutter-xs shrink-0">
                       <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹8.40L</span>
-                      <span className="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8.15 L</span>
+                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8.15 L</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-gutter-xs">
@@ -218,17 +215,17 @@ export default function Home(){return <><Head>
 
                 <div className="flex items-center justify-between gap-gutter-xs">
                   <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <span className="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
                     <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">HSR Layout</span>
                   </div>
                   <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <span className="material-symbols-outlined text-label-sm text-light-primary" aria-hidden="true">sell</span>
+                    <Tag size="1em" className="text-label-sm text-light-primary" aria-hidden="true"/>
                     <span>Budget</span>
                   </span>
                 </div>
 
                 <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <span className="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">auto_awesome</span>
+                  <Sparkles size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
                   <span className="font-label text-label-sm" data-design-text-token="label-sm">Pre-fitted upgrades · Nippon Checked</span>
                 </footer>
               </div>
@@ -247,7 +244,7 @@ export default function Home(){return <><Head>
                     <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2022 Nexon</h3>
                     <div className="flex items-baseline gap-gutter-xs shrink-0">
                       <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹10.95L</span>
-                      <span className="font-title text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹10.65 L</span>
+                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹10.65 L</span>
                     </div>
                   </div>
                   <div className="flex items-center justify-between gap-gutter-xs">
@@ -265,17 +262,17 @@ export default function Home(){return <><Head>
 
                 <div className="flex items-center justify-between gap-gutter-xs">
                   <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <span className="material-symbols-outlined text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true">location_on</span>
+                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
                     <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">Koramangala</span>
                   </div>
                   <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <span className="material-symbols-outlined text-label-sm text-nu-red" style={{fontVariationSettings:"'FILL' 1"}} aria-hidden="true">verified</span>
+                    <BadgeCheck size="1em" className="text-label-sm text-nu-red" aria-hidden="true"/>
                     <span>Nippon Assured</span>
                   </span>
                 </div>
 
                 <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <span className="material-symbols-outlined text-body-md text-light-primary shrink-0" aria-hidden="true">verified_user</span>
+                  <ShieldCheck size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
                   <span className="font-label text-label-sm" data-design-text-token="label-sm">200-Pt Report · 5-Day Return</span>
                 </footer>
               </div>
@@ -315,8 +312,8 @@ export default function Home(){return <><Head>
                 <img src="/assets/images/test_car.avif" alt={model} className="h-28 w-full object-contain p-[5px]"/>
                 <div className="mt-auto pt-3">
                   <h3 className="font-headline text-title-md text-light-on-surface">{model}</h3>
-                  <p className="mt-1 font-title text-title-md text-light-on-surface">{price} <span className="font-body text-body-md text-light-on-surface-variant">landed price</span></p>
-                  <p className="mt-1 inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant"><span className="material-symbols-outlined text-body-md" aria-hidden="true">visibility</span>{impressions} impressions</p>
+                  <p className="mt-1 font-body text-title-md text-light-on-surface">{price} <span className="font-body text-body-md text-light-on-surface-variant">landed price</span></p>
+                  <p className="mt-1 inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant"><Eye size="1em" className="text-body-md" aria-hidden="true"/>{impressions} impressions</p>
                 </div>
               </article>
             ))}
@@ -334,11 +331,11 @@ export default function Home(){return <><Head>
           <div className="flex flex-wrap items-center gap-gutter-md mb-8">
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">NU Benefits</h2>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary/10 text-light-primary border border-light-primary/20 font-label text-label-md" data-design-text-token="label-md">
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <BadgeCheck size="1em" className="text-body-md" aria-hidden="true"/>
               <span>Nippon Assured</span>
             </span>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-md" data-design-text-token="label-md">
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">savings</span>
+              <PiggyBank size="1em" className="text-body-md" aria-hidden="true"/>
               <span>Budget</span>
             </span>
           </div>
@@ -419,7 +416,7 @@ export default function Home(){return <><Head>
         <div className="max-w-5xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-section flex flex-col items-center text-center gap-gutter-lg">
           <div className="flex max-w-3xl flex-col items-center gap-gutter-sm">
             <span className="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary px-3 py-1 text-light-on-primary">
-              <span className="material-symbols-outlined text-body-md" aria-hidden="true">verified</span>
+              <BadgeCheck size="1em" className="text-body-md" aria-hidden="true"/>
               <span className="font-label text-label-md">The Nippon Standard</span>
             </span>
             <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface text-balance">Before you buy, check your car’s Nippon certification</h2>
@@ -430,7 +427,7 @@ export default function Home(){return <><Head>
           </div>
           <a href="#featured-cars" className="inline-flex items-center justify-center gap-gutter-sm rounded bg-light-primary px-6 py-3 font-label text-label-lg text-light-on-primary transition-colors hover:bg-light-on-primary-container">
             <span>Check Nippon-certified cars</span>
-            <span className="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            <ArrowRight size="1em" aria-hidden="true"/>
           </a>
         </div>
       </section>
@@ -446,7 +443,7 @@ export default function Home(){return <><Head>
             <p className="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Real ownership stories from drivers across Bengaluru, Mumbai, and Delhi NCR.</p>
           </div>
 
-          <div className="testimonial-viewport mb-12"><div role="region" aria-label="Customer stories" tabIndex={0} className="testimonial-track grid grid-cols-3 gap-gutter-lg">
+          <div className={`${styles.testimonials} mb-12`}><div role="region" aria-label="Customer stories" tabIndex={0} className="testimonial-track grid grid-cols-3 gap-gutter-lg">
             {[
               ["/assets/images/nu_smile/nu_smile1.webp", "Rohan Kulkarni", "Bengaluru · 2022 Hyundai Creta", "The honest inspection made choosing my Creta easy."],
               ["/assets/images/nu_smile/nu-smile2.avif", "Meera Nair", "Mumbai · 2021 Honda City", "Fixed pricing and doorstep delivery made the whole experience stress-free."],
@@ -471,35 +468,35 @@ export default function Home(){return <><Head>
             </div>
             <div className="mx-auto max-w-3xl divide-y divide-light-outline-variant">
               <details className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">What does the Nippon inspection cover?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">What does the Nippon inspection cover?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">Each car is checked across 200+ points, including mechanical and structural condition, flood damage, and odometer history.</p>
               </details>
               <details className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I test drive a car before buying?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I test drive a car before buying?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">Yes. Book a doorstep test drive and try the car on your own roads, or visit a NU Hub.</p>
               </details>
               <details className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">What warranty and return cover comes with a car?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">What warranty and return cover comes with a car?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">NU listings include a 1-year warranty and a 5-day money-back return, as described in the vehicle listing.</p>
               </details>
               <details className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Are the listed prices fixed?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Are the listed prices fixed?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">The page describes NU pricing as fixed and transparent, with no haggling or hidden fees. Free RC transfer is included.</p>
               </details>
               <details className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I see the inspection report before I decide?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I see the inspection report before I decide?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">Yes. Each featured listing includes Nippon inspection information, and you can review the car’s report while comparing verified cars.</p>
               </details>
               <details className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Is RC transfer included with the car?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Is RC transfer included with the car?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">Free RC transfer is included, with NU handling the transfer process.</p>
               </details>
               <details className="group py-4">
-                <summary id="car-finance" className="scroll-mt-36 flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I get help with a car loan?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary id="car-finance" className="scroll-mt-36 flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Can I get help with a car loan?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">The buying process includes loan support with instant approval, subject to eligibility and lender terms.</p>
               </details>
               <details className="group py-4">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Where can I test drive a NU car?<span className="material-symbols-outlined transition-transform group-open:rotate-180" aria-hidden="true">expand_more</span></summary>
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-label text-label-lg text-light-on-surface">Where can I test drive a NU car?<ChevronDown size="1em" className="transition-transform group-open:rotate-180" aria-hidden="true"/></summary>
                 <p className="mt-3 font-body text-body-md text-light-on-surface-variant">Book a doorstep test drive or visit a NU Hub in your city.</p>
               </details>
             </div>

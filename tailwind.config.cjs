@@ -3,6 +3,15 @@ module.exports = {
   plugins: [require('@tailwindcss/forms')],
   darkMode: 'class',
   theme: {
+    fontFamily: {
+      sans: ['var(--font-body)'],
+      mono: ['var(--font-body)'],
+      body: ['var(--font-body)'],
+      label: ['var(--font-body)'],
+      display: ['var(--font-heading)'],
+      headline: ['var(--font-heading)'],
+      title: ['var(--font-heading)'],
+    },
     extend: {
       colors: {
         'nu-red': '#c41219',
@@ -65,14 +74,6 @@ module.exports = {
         'section': '64px',
         'page-margin': '24px',
       },
-      fontFamily: {
-        'display': ['var(--font-heading)'],
-        'headline': ['var(--font-heading)'],
-        'title': ['var(--font-body)'],
-        'body': ['var(--font-body)'],
-        'label': ['var(--font-body)'],
-        'mono': ['"Source Code Pro"', 'monospace'],
-      },
       fontSize: {
         'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.5px', fontWeight: '600' }],
         'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '600' }],
@@ -87,7 +88,6 @@ module.exports = {
         'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
         'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
         'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
-        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
       },
       transitionDuration: {
         'state-change': '120ms',

@@ -4,7 +4,7 @@
   margin-inline: auto;
   padding: 24px clamp(20px, 4vw, 64px) 64px;
   color: #182027;
-  font: 15px/1.45 Inter, Arial, sans-serif;
+  font: 15px/1.45 var(--font-body);
 }
 .catalogue-page * { box-sizing: border-box; }
 .catalogue-page a { color: inherit; text-decoration: none; }
@@ -17,7 +17,6 @@
 .catalogue-page > h1 {
   margin: 0 0 24px;
   color: #182027;
-  font-family: var(--font-heading, Inter, Arial, sans-serif);
   font-size: clamp(30px, 3.3vw, 44px);
   font-weight: 600;
   line-height: 1.12;
@@ -235,7 +234,7 @@
 .catalogue-page .alert-intro h2 { margin:0 0 5px; font-size:18px; line-height:1.35; }
 .catalogue-page .alert-form-area { min-width:0; }
 .catalogue-page .alert-form { display:grid; grid-template-columns:minmax(0,1fr) 176px; gap:16px; margin-top:16px; }
-.catalogue-page .alert-form input { min-width:0; min-height:50px; padding:12px 15px; border:1px solid #deddd9; border-radius:8px; background:white; font:14px Inter,Arial,sans-serif; }
+.catalogue-page .alert-form input { min-width:0; min-height:50px; padding:12px 15px; border:1px solid #deddd9; border-radius:8px; background:white; font:14px var(--font-body); }
 .catalogue-page .alert-form input:focus { border-color:#c41219; outline:2px solid rgb(196 18 25 / 12%); }
 .catalogue-page .alert-form button { min-height:50px; border:0; border-radius:8px; background:#c41219; color:white; font-weight:600; cursor:pointer; }
 .catalogue-page .alert-form button:hover { background:#a70f16; }
@@ -356,7 +355,7 @@
 .catalogue-page .card-heading { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; min-width:0; }
 .catalogue-page .card-heading > div { min-width:0; }
 .catalogue-page .card-heading .card-model { margin:0 0 2px; color:#69636a; font-size:12px; }
-.catalogue-page .card-heading h2 { margin:0; color:#241f25; font-size:19px; font-weight:650; line-height:1.25; }
+.catalogue-page .card-heading h2 { margin:0; color:#241f25; font-size:19px; line-height:1.25; }
 .catalogue-page .card-heading .card-variant { margin:4px 0 0; color:#625e5c; font-size:13px; }
 .catalogue-page .card-heading > strong { flex:none; margin:2px 0 0; color:#171719; font-size:17px; white-space:nowrap; }
 .catalogue-page .card-tags { display:flex; flex-wrap:wrap; gap:7px; }
@@ -384,7 +383,7 @@
 .catalogue-page .listing-subtitle span:last-child { white-space:nowrap; }
 .catalogue-page .listing-location { display:flex; align-items:center; gap:7px; min-width:0; color:#5a555e; font-size:11px; }
 .catalogue-page .listing-location>span:nth-child(2) { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.catalogue-page .listing-location .assured .material-symbols-outlined { color:#c41219; font-size:13px; font-variation-settings:'FILL' 1; }
+.catalogue-page .listing-location .assured svg { color:#c41219; }
 .catalogue-page .listing-location .hub-label { flex:none; color:#716b73; font-size:9px; font-weight:700; }
 .catalogue-page .listing-location .assured { display:inline-flex; align-items:center; margin-left:auto; padding:3px 5px; gap:4px; border-radius:4px; background:#f3e8eb; color:#303039; font-size:10px; white-space:nowrap; }
 .catalogue-page .car-card .spec footer { display:flex; align-items:center; gap:6px; flex-wrap:wrap; min-height:34px; margin-top:0; padding-top:8px; color:#44205f; font-size:11px; }

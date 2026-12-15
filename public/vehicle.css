@@ -4,7 +4,7 @@
   --header-height: 125px;
   background: #f8f8f9;
   color: #171719;
-  font: 14px/1.5 Inter,Arial,sans-serif;
+  font: 14px/1.5 var(--font-body);
   --red: #c41219;
   --line: #e4e1e6;
 }
@@ -326,7 +326,7 @@
 .tiles article>b>.vehicle-icon { color: #625e67; margin-right: 6px; }
 .facts>div { min-width: 0; }
 .facts dt { display: grid; grid-template-columns: 20px minmax(0,1fr); align-items: center; gap: 8px; min-height: 20px; margin-bottom: 5px; }
-.facts dt::before { content: attr(data-icon); display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: #706d74; font-family: 'Material Symbols Outlined'; font-size: 20px; font-weight: 400; line-height: 1; font-feature-settings: 'liga'; -webkit-font-feature-settings: 'liga'; }
+.facts dt .vehicle-icon { color: #706d74; }
 .facts dd { padding-left: 28px; overflow-wrap: anywhere; line-height: 1.4; }
 .benefits-grid article { display: flex; align-items: center; gap: 10px; font-weight: 600; }
 .benefits-grid article>.vehicle-icon { margin: 0; color: #15803d; }
@@ -692,7 +692,7 @@
 }
 .photo-viewer::backdrop { background:#141416; }
 .photo-viewer .enlarged-photo { width:100%; height:100%; object-fit:contain; }
-.photo-viewer button { width:44px; height:44px; border-radius:50%; background:#343438; color:white; font:28px/1 sans-serif; }
+.photo-viewer button { width:44px; height:44px; border-radius:50%; background:#343438; color:white; font:28px/1 var(--font-body); }
 .photo-viewer .close-viewer { justify-self:end; }
 .viewer-controls { display:flex; gap:16px; align-items:center; justify-content:center; padding-bottom:env(safe-area-inset-bottom); }
 .viewer-controls p { color:white; text-align:center; margin:0; overflow-wrap:anywhere; }

@@ -1,4 +1,11 @@
-import { Leads, LeadPipeline } from "../components/admin/Leads";
+import { Dashboard, type DashboardData } from "../components/admin/Dashboard";
+import {
+  Directory,
+  type Account,
+  type DirectoryData,
+} from "../components/admin/Directory";
+import type { SalesData } from "../components/admin/salesModel";
+import { Sales } from "../components/admin/Sales";
 import {
   Settings,
   VehicleOptions,
@@ -10,6 +17,7 @@ import styles from "../styles/admin.module.css";
 
 const vehicleDefaults = {
   id: "",
+  branchId: "main",
   make: "",
   model: "",
   variant: "",
@@ -29,7 +37,7 @@ const vehicleDefaults = {
   waitlist: false,
   equipment: [] as string[],
 };
-type Vehicle = typeof vehicleDefaults;
+type Vehicle = typeof vehicleDefaults & { biddingAmount?: number };
 type Fields = Record<string, any>;
 const labels: Record<string, string> = {
   id: "Vehicle ID",
@@ -49,17 +57,19 @@ const label = (k: string) =>
   labels[k] || k.charAt(0).toUpperCase() + k.slice(1);
 const money = (n: number) => "₹" + n.toLocaleString("en-IN");
 const options: Record<string, string[]> = {
-  status: ["In stock", "Booked", "Upcoming", "Waitlist open"],
+  status: ["In stock", "Booked", "Upcoming", "Waitlist open", "Sold"],
   family: ["Manual", "Automatic"],
 };
 function FieldsForm({
   record,
   update,
   locked = false,
+  disabledKeys = [],
 }: {
   record: Fields;
   update: (v: Fields) => void;
   locked?: boolean;
+  disabledKeys?: string[];
 }) {
   return (
     <div className={styles.grid}>
@@ -82,6 +92,7 @@ function FieldsForm({
               <input
                 type="checkbox"
                 checked={v}
+                disabled={disabledKeys.includes(k)}
                 onChange={(e) => change(e.target.checked)}
               />
             ) : options[k] ? (
@@ -93,7 +104,7 @@ function FieldsForm({
             ) : (
               <input
                 required={["make", "model", "id"].includes(k)}
-                disabled={locked && k === "id"}
+                disabled={(locked && k === "id") || disabledKeys.includes(k)}
                 type={typeof v === "number" ? "number" : "text"}
                 step={k === "score" ? 0.1 : 1}
                 min={k === "owner" ? 1 : 0}
@@ -130,19 +141,25 @@ function rowsFor(key: string, value: any): string[][] {
   return value;
 }
 function Editor({
+  user,
   entry,
   choices,
   onSave,
   onCancel,
   busy,
 }: {
+  user: Account;
   choices: Choices;
   entry: Fields;
   onSave: (v: Fields) => void;
   onCancel: () => void;
   busy: boolean;
 }) {
+  const can = (key: string) => user.permissions.includes(key);
   const [vehicle, V] = useState<Fields>(entry.vehicle);
+  const [biddingAmount, setBiddingAmount] = useState(
+    String(entry.vehicle.biddingAmount ?? ""),
+  );
   const d = entry.detail;
   const [details, D] = useState<Fields>({
     assured: d.assured ?? false,
@@ -224,7 +241,11 @@ function Editor({
       }
     const clean = (a: string[]) => a.map((v) => v.trim()).filter(Boolean);
     onSave({
-      vehicle: { ...vehicle, equipment: clean(vehicle.equipment) },
+      vehicle: {
+        ...vehicle,
+        biddingAmount: biddingAmount ? Number(biddingAmount) : undefined,
+        equipment: clean(vehicle.equipment),
+      },
       detail: {
         ...details,
         benefits: clean(details.benefits),
@@ -250,7 +271,31 @@ function Editor({
     <form onSubmit={submit}>
       <h1>{entry.existing ? "Edit vehicle" : "Add vehicle"}</h1>
       <h2>Vehicle details</h2>
-      <VehicleOptions record={vehicle} choices={choices} update={V} />
+      <label className={styles.bidField}>
+        Branch
+        <select
+          required
+          disabled={entry.existing && !can("transfer")}
+          value={vehicle.branchId || "main"}
+          onChange={(e) => V({ ...vehicle, branchId: e.target.value })}
+        >
+          <option value="">Choose a branch</option>
+          {user.branches.map((b) => (
+            <option key={b.id} disabled={!b.active} value={b.id}>
+              {b.name}
+            </option>
+          ))}
+        </select>
+      </label>
+      <VehicleOptions
+        record={vehicle}
+        choices={choices}
+        update={V}
+        stockLocked={
+          !can("stock") || (!user.admin && entry.vehicle.status === "Booked")
+        }
+        admin={user.admin}
+      />
       <FieldsForm
         record={Object.fromEntries(
           ["id", "variant", "year", "price", "km", "waitlist"].map((k) => [
@@ -260,8 +305,29 @@ function Editor({
         )}
         update={(fields) => V({ ...vehicle, ...fields })}
         locked={entry.existing}
+        disabledKeys={[
+          entry.existing && !can("price") ? "price" : "",
+          !can("stock") ? "waitlist" : "",
+        ]}
       />
       <h2>Listing details</h2>
+      <label className={styles.bidField}>
+        Bidding amount (₹)
+        <input
+          type="number"
+          min={1}
+          step={1}
+          max={Number.MAX_SAFE_INTEGER}
+          placeholder="Optional"
+          disabled={!can("offer")}
+          value={biddingAmount}
+          onChange={(e) => setBiddingAmount(e.target.value)}
+          aria-describedby="bid-hint"
+        />
+      </label>
+      <small id="bid-hint">
+        Leave blank to hide bidding on the card and car page.
+      </small>
       <FieldsForm record={details} update={D} />
       {["gallery", "reasons", "overview", "specs"].map(table)}
       <h2>Inspection report</h2>
@@ -298,8 +364,13 @@ async function api(path: string, method = "GET", body?: Fields) {
     body: body && JSON.stringify(body),
   });
   const data = await res.json();
-  if (!res.ok)
-    throw Object.assign(new Error(data.message), { status: res.status });
+  if (!res.ok) {
+    const message =
+      path === "login" && res.status === 401
+        ? "Check your username and password, or select “Forgot credentials?” to reset them."
+        : data.message;
+    throw Object.assign(new Error(message), { status: res.status });
+  }
   return data;
 }
 export default function Admin() {
@@ -314,10 +385,12 @@ export default function Admin() {
     [status, F] = useState(""),
     [error, E] = useState(""),
     [busy, B] = useState(false);
-  const [pipeline, setPipeline] = useState<LeadPipeline>({
-    items: [],
-    stages: [],
-  });
+  const [user, setUser] = useState<Account | null>(null);
+  const [directory, setDirectory] = useState<DirectoryData | null>(null);
+  const [branch, filterBranch] = useState("");
+  const can = (grant: string) => !!user?.permissions.includes(grant);
+  const [report, setReport] = useState<DashboardData | null>(null);
+  const [sales, setSales] = useState<SalesData | null>(null);
   const [choices, C] = useState<Choices | null>(null);
   async function inventory() {
     const [vehicles, settings] = await Promise.all([
@@ -329,8 +402,31 @@ export default function Admin() {
     V(null);
     M("inventory");
   }
+  async function dashboard() {
+    setReport(await api("dashboard"));
+    M("dashboard");
+  }
+  async function home() {
+    const current: Account = await api("session");
+    setUser(current);
+    filterBranch("");
+    Q("");
+    F("");
+    V(null);
+    setSales(null);
+    setDirectory(null);
+    setReport(null);
+    C(current.admin ? await api("settings") : null);
+    if (
+      ["leads", "bids", "enquiries", "inventory"].some((key) =>
+        current.permissions.includes(key),
+      )
+    )
+      await dashboard();
+    else M("empty");
+  }
   useEffect(() => {
-    inventory().catch((e) => {
+    home().catch((e) => {
       M("login");
       if (e.status !== 401) E(e.message);
     });
@@ -352,9 +448,14 @@ export default function Admin() {
     }
   }
   const searchTerm = query.trim().toLowerCase();
-  const visibleVehicles = data.items.filter(car =>
-    (!status || status === car.status) &&
-    [car.id, car.make, car.model, car.city].join(" ").toLowerCase().includes(searchTerm)
+  const visibleVehicles = data.items.filter(
+    (car) =>
+      (!branch || branch === (car.branchId || "main")) &&
+      (!status || status === car.status) &&
+      [car.id, car.make, car.model, car.city]
+        .join(" ")
+        .toLowerCase()
+        .includes(searchTerm),
   );
   const auth = ["login", "recover", "credentials"].includes(mode);
   function navigate(m: string) {
@@ -364,9 +465,11 @@ export default function Admin() {
   async function account(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fields = Object.fromEntries(new FormData(e.currentTarget));
+    if (typeof fields.username === "string")
+      fields.username = fields.username.trim();
     await run(async () => {
       await api(mode, "POST", fields);
-      if (mode === "login") await inventory();
+      if (mode === "login") await home();
       else {
         M("login");
         E("Credentials updated. Sign in with the new password.");
@@ -376,37 +479,79 @@ export default function Admin() {
   return (
     <main className={styles.shell}>
       <Head>
-        <title>Inventory administration · NU</title>
+        <title>Staff dashboard · NU</title>
       </Head>
-      <header>
+      <header className={styles.staffHeader}>
         <img src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" />
-        <strong>Inventory admin</strong>
+        <strong>
+          {!auth && user ? (
+            <>
+              {user.name}
+              <small>{user.role}</small>
+            </>
+          ) : (
+            "Staff dashboard"
+          )}
+        </strong>
         {!auth && mode !== "loading" && (
           <nav aria-label="Administration">
-            <button
-              aria-current={mode === "inventory" ? "page" : undefined}
-              onClick={() => run(inventory)}
-            >
-              Inventory
-            </button>
-            <button
-              disabled={busy}
-              aria-current={mode === "leads" ? "page" : undefined}
-              onClick={() =>
-                run(async () => {
-                  setPipeline(await api("leads"));
-                  navigate("leads");
-                })
-              }
-            >
-              Leads
-            </button>
-            <button
-              aria-current={mode === "settings" ? "page" : undefined}
-              onClick={() => navigate("settings")}
-            >
-              Settings
-            </button>
+            {["leads", "bids", "enquiries", "inventory"].some(can) && (
+              <button
+                aria-current={mode === "dashboard" ? "page" : undefined}
+                disabled={busy}
+                onClick={() => run(dashboard)}
+              >
+                Dashboard
+              </button>
+            )}
+            {can("inventory") && (
+              <button
+                aria-current={mode === "inventory" ? "page" : undefined}
+                onClick={() => run(inventory)}
+              >
+                Inventory
+              </button>
+            )}
+            {["leads", "bids", "enquiries"].filter(can).map((section) => (
+              <button
+                key={section}
+                disabled={busy}
+                aria-current={mode === section ? "page" : undefined}
+                onClick={() =>
+                  run(async () => {
+                    setSales(await api("sales"));
+                    navigate(section);
+                  })
+                }
+              >
+                {section === "leads"
+                  ? "Leads"
+                  : section === "bids"
+                    ? "Bidding"
+                    : "Enquiries"}
+              </button>
+            ))}
+            {user?.admin && (
+              <>
+                <button
+                  aria-current={mode === "directory" ? "page" : undefined}
+                  onClick={() =>
+                    run(async () => {
+                      setDirectory(await api("directory"));
+                      navigate("directory");
+                    })
+                  }
+                >
+                  Team & branches
+                </button>
+                <button
+                  aria-current={mode === "settings" ? "page" : undefined}
+                  onClick={() => navigate("settings")}
+                >
+                  Settings
+                </button>
+              </>
+            )}
             <button onClick={() => navigate("credentials")}>Account</button>
             <button
               onClick={() =>
@@ -428,10 +573,10 @@ export default function Admin() {
           </p>
         )}
         {mode === "loading" ? (
-          <p>Loading inventory…</p>
+          <p>Loading dashboard…</p>
         ) : auth ? (
           <form className={styles.login} key={mode} onSubmit={account}>
-            <h1>{mode === "login" ? "Admin sign in" : "Reset credentials"}</h1>
+            <h1>{mode === "login" ? "Staff sign in" : "Reset credentials"}</h1>
             {(mode === "login"
               ? ["username", "password"]
               : mode === "recover"
@@ -476,33 +621,36 @@ export default function Admin() {
             <button
               type="button"
               onClick={() =>
-                navigate(
-                  mode === "login"
-                    ? "recover"
-                    : mode === "credentials"
-                      ? "inventory"
-                      : "login",
-                )
+                mode === "credentials"
+                  ? run(home)
+                  : navigate(mode === "login" ? "recover" : "login")
               }
             >
               {mode === "login" ? "Forgot credentials?" : "Back"}
             </button>
           </form>
-        ) : mode === "leads" ? (
-          <Leads
-            pipeline={pipeline}
-            busy={busy}
-            update={(phone, status) =>
-              run(async () => {
-                await api("leads", "PUT", { phone, status });
-                setPipeline((current) => ({
-                  ...current,
-                  items: current.items.map((lead) =>
-                    lead.phone === phone ? { ...lead, status } : lead,
-                  ),
-                }));
-              })
-            }
+        ) : mode === "dashboard" && report ? (
+          <Dashboard data={report} busy={busy} refresh={() => run(dashboard)} />
+        ) : mode === "empty" ? (
+          <p>No dashboard sections assigned. Contact your administrator.</p>
+        ) : mode === "directory" && user?.admin && directory ? (
+          <Directory
+            data={directory}
+            save={async (section, body) => {
+              setDirectory(await api(section, "POST", body));
+              setUser(await api("session"));
+            }}
+          />
+        ) : sales &&
+          (mode === "leads" || mode === "bids" || mode === "enquiries") ? (
+          <Sales
+            key={mode}
+            section={mode}
+            data={sales}
+            save={async (body) => {
+              await api("sales", "PUT", body);
+              setSales(await api("sales"));
+            }}
           />
         ) : mode === "settings" && choices ? (
           <Settings
@@ -519,6 +667,7 @@ export default function Admin() {
           />
         ) : mode === "edit" && entry && choices ? (
           <Editor
+            user={user!}
             choices={choices}
             entry={entry}
             busy={busy}
@@ -538,32 +687,38 @@ export default function Admin() {
           <>
             <div className={styles.heading}>
               <h1>Vehicle inventory</h1>
-              <button
-                className={styles.primary}
-                onClick={() => {
-                  V({
-                    vehicle: {
-                      ...vehicleDefaults,
-                      fuel: "",
-                      bodyType: "",
-                      family: "",
-                      gear: "",
-                      owner: parseInt(choices?.owner[0]) || 1,
-                      seats:
-                        parseInt(
-                          choices?.seats.find(
-                            (v: string) => parseInt(v) === 5,
-                          ) || choices?.seats[0],
-                        ) || 5,
-                      id: "nu-" + crypto.randomUUID(),
-                    },
-                    detail: {},
-                  });
-                  navigate("edit");
-                }}
-              >
-                + Add vehicle
-              </button>
+              {can("add") && (
+                <button
+                  className={styles.primary}
+                  onClick={() => {
+                    V({
+                      vehicle: {
+                        ...vehicleDefaults,
+                        branchId:
+                          branch ||
+                          user?.branches.find((b) => b.active)?.id ||
+                          "",
+                        fuel: "",
+                        bodyType: "",
+                        family: "",
+                        gear: "",
+                        owner: parseInt(choices?.owner[0]) || 1,
+                        seats:
+                          parseInt(
+                            choices?.seats.find(
+                              (v: string) => parseInt(v) === 5,
+                            ) || choices?.seats[0],
+                          ) || 5,
+                        id: "nu-" + crypto.randomUUID(),
+                      },
+                      detail: {},
+                    });
+                    navigate("edit");
+                  }}
+                >
+                  + Add vehicle
+                </button>
+              )}
             </div>
             <dl className={styles.metrics}>
               {[
@@ -577,7 +732,11 @@ export default function Admin() {
                   money(data.items.reduce((s, c) => s + c.price, 0)),
                 ],
                 ["Gallery images", data.photos],
-                ["Enquiries", data.enquiries],
+                [
+                  "Booked",
+                  data.items.filter((c) => c.status === "Booked").length,
+                ],
+                ["Sold", data.items.filter((c) => c.status === "Sold").length],
               ].map(([k, v]) => (
                 <div key={k}>
                   <dt>{k}</dt>
@@ -592,6 +751,18 @@ export default function Admin() {
                 value={query}
                 onChange={(e) => Q(e.target.value)}
               />
+              <select
+                aria-label="Filter by branch"
+                value={branch}
+                onChange={(e) => filterBranch(e.target.value)}
+              >
+                <option value="">All branches</option>
+                {user?.branches.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
               <select
                 aria-label="Filter by status"
                 value={status}
@@ -616,22 +787,43 @@ export default function Admin() {
                 </thead>
                 <tbody>
                   {visibleVehicles.length === 0 && (
-                    <tr><td colSpan={5} role="status">{data.items.length ? "No vehicles match your search and filters." : "No vehicles in inventory."}</td></tr>
+                    <tr>
+                      <td colSpan={5} role="status">
+                        {data.items.length
+                          ? "No vehicles match your search and filters."
+                          : "No vehicles in inventory."}
+                      </td>
+                    </tr>
                   )}
                   {visibleVehicles.map((c) => (
-                      <tr key={c.id}>
-                        <td>
-                          <b>
-                            {c.make} {c.model}
-                          </b>
-                          <small>
-                            {c.year} · {c.variant}
-                          </small>
-                        </td>
-                        <td>{c.city}</td>
-                        <td>{money(c.price)}</td>
-                        <td>{c.status}</td>
-                        <td>
+                    <tr key={c.id}>
+                      <td>
+                        <b>
+                          {c.make} {c.model}
+                        </b>
+                        <small>
+                          {c.year} · {c.variant}
+                        </small>
+                      </td>
+                      <td>
+                        {c.city}
+                        <small>
+                          {
+                            user?.branches.find(
+                              (b) => b.id === (c.branchId || "main"),
+                            )?.name
+                          }
+                        </small>
+                      </td>
+                      <td>
+                        {money(c.price)}
+                        {c.biddingAmount && (
+                          <small>Bidding {money(c.biddingAmount)}</small>
+                        )}
+                      </td>
+                      <td>{c.status}</td>
+                      <td>
+                        {can("edit") && (
                           <button
                             disabled={busy}
                             onClick={() =>
@@ -645,7 +837,9 @@ export default function Admin() {
                             }
                           >
                             Edit
-                          </button>{" "}
+                          </button>
+                        )}{" "}
+                        {can("remove") && (
                           <button
                             disabled={busy}
                             onClick={() => {
@@ -666,9 +860,10 @@ export default function Admin() {
                           >
                             Delete
                           </button>
-                        </td>
-                      </tr>
-                    ))}
+                        )}
+                      </td>
+                    </tr>
+                  ))}
                 </tbody>
               </table>
             </div>

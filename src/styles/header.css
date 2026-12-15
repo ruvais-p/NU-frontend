@@ -1,4 +1,4 @@
-.nu-header { background:#fff; color:#09090a; font:500 14px/1.45 Inter,Arial,sans-serif; }
+.nu-header { background:#fff; color:#09090a; font:500 14px/1.45 var(--font-body); }
 .nu-header .model-panel h3{text-align:left}
 .nu-header form {gap:8px}
 .nu-header svg{flex:none}

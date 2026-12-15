@@ -15,11 +15,12 @@
 }
 
 :root {
+  scrollbar-gutter: stable;
   --brand-red: #c41219;
   --header-burgundy: #650d19;
   --brand-black: #071920;
-  --font-heading: Montserrat, Arial, sans-serif;
-  --font-body: Inter, Arial, sans-serif;
+  --font-heading: Montserrat;
+  --font-body: Inter;
 }
 
 body {
@@ -28,7 +29,8 @@ body {
   font-weight: 400;
 }
 
-h1, h2, h3, h4, h5, h6 {
+body :is(h1, h2, h3, h4, h5, h6, [role="heading"]) {
   font-family: var(--font-heading);
-  font-weight: 600;
+  /* Next.js sets inline heading weights on its built-in error pages. */
+  font-weight: 600 !important;
 }
