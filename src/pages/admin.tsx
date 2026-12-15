@@ -1,3 +1,11 @@
+import { InventorySheet } from "../components/admin/InventorySheet";
+import {
+  sharedFields,
+  type Sheet,
+  type Row,
+} from "../components/admin/registerModel";
+import { useInventoryUpdates } from "../components/admin/useInventoryUpdates";
+import { StaffNavigation } from "../components/admin/StaffNavigation";
 import { Dashboard, type DashboardData } from "../components/admin/Dashboard";
 import {
   Directory,
@@ -157,6 +165,26 @@ function Editor({
 }) {
   const can = (key: string) => user.permissions.includes(key);
   const [vehicle, V] = useState<Fields>(entry.vehicle);
+  const [original, setOriginal] = useState<Fields>(entry.sharedValues);
+  useInventoryUpdates<Fields>(
+    entry.existing ? "vehicles/" + entry.vehicle.id : null,
+    busy,
+    api,
+    ({ sharedValues }) => {
+      const next = { ...vehicle };
+      const baseline = { ...original };
+      for (const key of sharedFields) {
+        if (
+          vehicle[key] === original[key] ||
+          vehicle[key] === sharedValues[key]
+        ) {
+          next[key] = baseline[key] = sharedValues[key];
+        }
+      }
+      V(next);
+      setOriginal(baseline);
+    },
+  );
   const [biddingAmount, setBiddingAmount] = useState(
     String(entry.vehicle.biddingAmount ?? ""),
   );
@@ -241,6 +269,7 @@ function Editor({
       }
     const clean = (a: string[]) => a.map((v) => v.trim()).filter(Boolean);
     onSave({
+      sharedValues: original,
       vehicle: {
         ...vehicle,
         biddingAmount: biddingAmount ? Number(biddingAmount) : undefined,
@@ -304,7 +333,7 @@ function Editor({
           ]),
         )}
         update={(fields) => V({ ...vehicle, ...fields })}
-        locked={entry.existing}
+        locked={entry.existing || !!entry.registerVersion}
         disabledKeys={[
           entry.existing && !can("price") ? "price" : "",
           !can("stock") ? "waitlist" : "",
@@ -392,7 +421,33 @@ export default function Admin() {
   const [report, setReport] = useState<DashboardData | null>(null);
   const [sales, setSales] = useState<SalesData | null>(null);
   const [choices, C] = useState<Choices | null>(null);
-  async function inventory() {
+  const [sheet, setSheet] = useState<Sheet | null>(null);
+  const [revision, reload] = useState(0);
+  const [summary, setSummary] = useState(false);
+  const [pending, setPending] = useState(false);
+  function listing(row: Row) {
+    if (row.published)
+      return run(async () => {
+        V({ ...(await api("vehicles/" + row.id)), existing: true });
+        M("edit");
+      });
+    const vehicle: Fields = {
+      ...vehicleDefaults,
+      id: row.id,
+      branchId: row.branch,
+    };
+    for (const k of sharedFields) {
+      const v = row.values[k];
+      if (v) vehicle[k] = typeof vehicle[k] === "number" ? Number(v) : v;
+    }
+    V({ vehicle, detail: {}, registerVersion: row.version });
+    M("edit");
+  }
+  async function inventory(showSummary = false) {
+    const register = await api("register");
+    setSheet(register);
+    reload((i) => i + 1);
+    setSummary(showSummary);
     const [vehicles, settings] = await Promise.all([
       api("vehicles"),
       api("settings"),
@@ -476,97 +531,48 @@ export default function Admin() {
       }
     });
   }
+  async function openSection(section: string) {
+    if (pending && !confirm("Discard unsaved inventory changes and leave?"))
+      return;
+    if (pending) setPending(false);
+    if (section === "dashboard") return dashboard();
+    if (section === "inventory") return inventory();
+    if (section === "logout") {
+      await api("logout", "POST", {});
+      setUser(null);
+      return navigate("login");
+    }
+    if (section === "directory") setDirectory(await api("directory"));
+    if (["leads", "bids", "enquiries"].includes(section))
+      setSales(await api("sales"));
+    navigate(section);
+  }
+  const staff = !auth && mode !== "loading" && user;
   return (
-    <main className={styles.shell}>
+    <main
+      className={staff ? styles.shell + " " + styles.workspace : styles.shell}
+    >
       <Head>
         <title>Staff dashboard · NU</title>
       </Head>
-      <header className={styles.staffHeader}>
-        <img src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" />
-        <strong>
-          {!auth && user ? (
-            <>
-              {user.name}
-              <small>{user.role}</small>
-            </>
-          ) : (
-            "Staff dashboard"
-          )}
-        </strong>
-        {!auth && mode !== "loading" && (
-          <nav aria-label="Administration">
-            {["leads", "bids", "enquiries", "inventory"].some(can) && (
-              <button
-                aria-current={mode === "dashboard" ? "page" : undefined}
-                disabled={busy}
-                onClick={() => run(dashboard)}
-              >
-                Dashboard
-              </button>
-            )}
-            {can("inventory") && (
-              <button
-                aria-current={mode === "inventory" ? "page" : undefined}
-                onClick={() => run(inventory)}
-              >
-                Inventory
-              </button>
-            )}
-            {["leads", "bids", "enquiries"].filter(can).map((section) => (
-              <button
-                key={section}
-                disabled={busy}
-                aria-current={mode === section ? "page" : undefined}
-                onClick={() =>
-                  run(async () => {
-                    setSales(await api("sales"));
-                    navigate(section);
-                  })
-                }
-              >
-                {section === "leads"
-                  ? "Leads"
-                  : section === "bids"
-                    ? "Bidding"
-                    : "Enquiries"}
-              </button>
-            ))}
-            {user?.admin && (
-              <>
-                <button
-                  aria-current={mode === "directory" ? "page" : undefined}
-                  onClick={() =>
-                    run(async () => {
-                      setDirectory(await api("directory"));
-                      navigate("directory");
-                    })
-                  }
-                >
-                  Team & branches
-                </button>
-                <button
-                  aria-current={mode === "settings" ? "page" : undefined}
-                  onClick={() => navigate("settings")}
-                >
-                  Settings
-                </button>
-              </>
-            )}
-            <button onClick={() => navigate("credentials")}>Account</button>
-            <button
-              onClick={() =>
-                run(async () => {
-                  await api("logout", "POST", {});
-                  M("login");
-                })
-              }
-            >
-              Sign out
-            </button>
-          </nav>
-        )}
-      </header>
-      <article>
+      {staff ? (
+        <StaffNavigation
+          user={staff}
+          mode={mode}
+          busy={busy}
+          onNavigate={(section) => run(() => openSection(section))}
+        />
+      ) : (
+        <header>
+          <img src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" />
+          <strong>Staff dashboard</strong>
+        </header>
+      )}
+      <article
+        className={
+          mode === "inventory" && !summary ? styles.register : undefined
+        }
+      >
         {error && (
           <p className={styles.notice} role="alert">
             {error}
@@ -677,14 +683,30 @@ export default function Admin() {
                 await api(
                   entry.existing ? "vehicles/" + entry.vehicle.id : "vehicles",
                   entry.existing ? "PUT" : "POST",
-                  payload,
+                  { ...payload, registerVersion: entry.registerVersion },
                 );
                 await inventory();
               })
             }
           />
+        ) : mode === "inventory" && !summary && sheet && user ? (
+          <InventorySheet
+            key={revision}
+            initial={sheet}
+            sync={setSheet}
+            request={api}
+            user={user}
+            dirty={setPending}
+            listing={listing}
+            photos={data.photos}
+            listingValue={data.items.reduce((sum, c) => sum + c.price, 0)}
+            summary={() => run(() => inventory(true))}
+          />
         ) : (
           <>
+            <button onClick={() => run(() => inventory())}>
+              Back to spreadsheet
+            </button>
             <div className={styles.heading}>
               <h1>Vehicle inventory</h1>
               {can("add") && (

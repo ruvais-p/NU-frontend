@@ -64,6 +64,8 @@ const groups = [
   [
     "Vehicles",
     "inventory",
+    "registerContacts",
+    "registerFinance",
     "add",
     "edit",
     "price",

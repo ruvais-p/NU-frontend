@@ -1,0 +1,420 @@
+.sheet {
+  --edge: #afb6c1;
+  --line: #e2e5ea;
+  --red: #a51430;
+  --ink: #202328;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  background: white;
+  color: var(--ink);
+  font: 400 13px/1.4 var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+.sheet svg {
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+  flex: none;
+}
+.sheet .title,
+.tools,
+.cellPreview,
+.bottom,
+.pager {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  flex-wrap: wrap;
+}
+.sheet .title {
+  padding-block: 16px 8px;
+}
+.sheet .title h1 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 0 8px 0 0;
+}
+.space {
+  flex: 1;
+}
+.sheet .tools select,
+.sheet .tools input:not([type="checkbox"]),
+.sheet button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: auto;
+  min-width: 0;
+  height: 32px;
+  padding: 0 12px;
+  margin: 0;
+  border-radius: 8px;
+  background: white;
+  border: 1px solid #d4d8df;
+  color: #353941;
+  font: 500 13px var(--font-body);
+  white-space: nowrap;
+}
+.sheet button:hover {
+  background: #f5f6f8;
+}
+.sheet button.save {
+  background: var(--red);
+  color: white;
+  border-color: var(--red);
+}
+.title [role="status"] {
+  color: #596473;
+}
+.tools {
+  padding-block: 12px;
+}
+.sheet .tools select {
+  max-width: 168px;
+  padding: 0 32px 0 8px;
+}
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex: 1 1 180px;
+  max-width: 300px;
+}
+.search svg {
+  position: absolute;
+  left: 8px;
+  color: #555e6b;
+}
+.sheet .tools input:not([type="checkbox"]) {
+  padding-left: 32px;
+  width: 100%;
+}
+.cellPreview,
+.bottom {
+  border-top: 1px solid var(--line);
+  background: #fafbfc;
+  color: #56606d;
+  font-size: 12px;
+  padding-block: 6px;
+  flex-wrap: nowrap;
+}
+.cellPreview strong {
+  min-width: 48px;
+  text-align: center;
+  color: var(--ink);
+  border-right: 1px solid #d4d8df;
+}
+.cellPreview div {
+  overflow: auto;
+  white-space: nowrap;
+  color: var(--ink);
+  flex: 1;
+}
+.cellPreview > span {
+  font-weight: 500;
+}
+.error {
+  background: #fdf1f2;
+  color: #941330;
+  padding: 8px 16px;
+}
+.viewport,
+.cards {
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  outline: none !important;
+  border-top: 1px solid var(--line);
+  overscroll-behavior: contain;
+}
+.canvas {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+}
+.headers {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+.groups,
+.labels,
+.record {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+}
+.groups > div,
+.labels > div,
+.cell {
+  position: relative;
+  flex: none;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: #fff;
+}
+.groups > div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  background: #e9edf2;
+  color: #394451;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 0 12px;
+  border-color: #cbd1d9;
+}
+.groups > div:first-child {
+  background: #e1e6ec;
+  border-right: 2px solid var(--edge);
+}
+.labels > div {
+  height: 40px;
+  background: #f5f6f8;
+}
+.sheet .labels button {
+  height: 100%;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  padding: 0 8px;
+  justify-content: start;
+  overflow: hidden;
+  white-space: normal;
+  text-align: left;
+  font-size: 12px;
+  color: #37414c;
+  background: transparent;
+  line-height: 1.2;
+}
+.sheet .labels button:hover {
+  background: #eceff4;
+}
+.sheet .labels button:disabled {
+  opacity: 1;
+}
+.handle {
+  width: 8px;
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  cursor: col-resize;
+  touch-action: none;
+}
+.handle:hover {
+  border-right: 2px solid var(--red);
+}
+.record {
+  position: absolute;
+  left: 0;
+  height: 32px;
+}
+.viewport [data-pin] {
+  position: sticky;
+  z-index: 2;
+}
+.viewport [data-edge] {
+  border-right: 2px solid var(--edge);
+}
+.cell {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 0 8px;
+  cursor: cell;
+  user-select: none;
+  white-space: nowrap;
+}
+.cell > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+.cell[data-type="money"],
+.cell[data-type="integer"] {
+  justify-content: flex-end;
+}
+.cell[data-type="locked"] {
+  background: #f6f7f9;
+  color: #3e4955;
+}
+.cell:first-child {
+  justify-content: center;
+  font-size: 12px;
+  color: #5d6775;
+}
+.cell[data-warn] {
+  color: #953504;
+}
+.record:hover .cell {
+  background: #f4f6f9;
+}
+.record[data-current] .cell,
+.cell[aria-selected="true"] {
+  background: #fdf5f6;
+}
+.record[data-current] .cell[aria-selected="true"]:not([data-active]) {
+  background: #f7e5e8;
+}
+.record .cell[data-dirty]::after {
+  position: absolute;
+  content: "";
+  top: 0;
+  right: 0;
+  border: 4px solid transparent;
+  border-right-color: #a51430;
+  border-top-color: #a51430;
+}
+.sheet .record .cell[data-active] {
+  box-shadow: inset 0 0 0 2px var(--red);
+  background: #fff;
+}
+.viewport:focus-visible .cell[data-active] {
+  outline: 1px solid var(--red);
+  outline-offset: -3px;
+}
+.sheet .cell .drop {
+  margin-left: auto;
+  width: 12px;
+  height: 12px;
+  color: #757f8a;
+}
+.cards .cell .drop {
+  display: none;
+}
+.sheet .cell input:not([type="checkbox"]),
+.sheet .cell select {
+  margin: 0;
+  height: 28px;
+  width: 100%;
+  min-width: 0;
+  outline: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  font: inherit;
+  border-radius: 0;
+  background-color: transparent;
+}
+.sheet .cell select {
+  padding-right: 20px;
+}
+.bottom span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.bottom {
+  gap: 16px;
+}
+.empty {
+  padding: 24px;
+  position: sticky;
+  left: 0;
+  width: 240px;
+}
+.cards .record {
+  position: static;
+  display: block;
+  height: auto;
+}
+.cards .pinned {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  background: white;
+  border-bottom: 2px solid var(--edge);
+}
+.cards .cell {
+  height: 44px;
+  justify-content: space-between;
+  gap: 8px;
+  padding-inline: 12px;
+  scroll-margin-top: 140px;
+}
+.cards .pinned .cell {
+  flex-direction: column;
+  gap: 0;
+  align-items: flex-start;
+  padding-block: 4px;
+}
+.cards .cell > span:first-child {
+  font-size: 11px;
+  color: #515b67;
+  flex: none;
+}
+.cards .cell > span {
+  max-width: 100%;
+}
+.cards .record strong {
+  display: block;
+  background: #edf0f4;
+  padding: 8px 12px;
+}
+.pager {
+  justify-content: space-between;
+}
+@media (max-width: 960px) {
+  .sheet .title {
+    padding: 8px 12px;
+  }
+  .sheet .title h1 {
+    font-size: 20px;
+  }
+  .tools,
+  .cellPreview,
+  .bottom,
+  .pager {
+    padding: 6px 12px;
+  }
+  .sheet .tools select {
+    max-width: 148px;
+  }
+  .sheet .tools .space,
+  .bottom .space {
+    display: none;
+  }
+  .bottom {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .search {
+    max-width: 100%;
+  }
+}
+@media (max-width: 600px) {
+  .sheet .title .space {
+    display: none;
+  }
+  .tools {
+    gap: 4px;
+  }
+  .sheet button,
+  .sheet .tools select {
+    font-size: 12px;
+    padding-inline: 8px;
+  }
+  .sheet .tools select {
+    padding-right: 24px;
+  }
+  .sheet .title h1 {
+    flex: 1;
+  }
+  .sheet .tools input:not([type="checkbox"]) {
+    height: 32px;
+  }
+  .bottom span:last-child {
+    display: none;
+  }
+}
