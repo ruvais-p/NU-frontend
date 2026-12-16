@@ -107,10 +107,10 @@ export default function Catalogue({filters:f,results,recommendations,query}:Prop
  }
  const chips=Array.from(params).filter(([k])=>k!=='sort'&&k!=='page'&&k!=='limit');
  const suggestionPool=recommendations?.items||[];
- // Read offers from the current catalogue rather than local browsing history.
- const recentListings=recentCars.map(car=>({
-   ...car, biddingAmount:suggestionPool.find(item=>item.id===car.id)?.biddingAmount
- }));
+ const recentListings=recentCars.map(car=>{
+   const listing=suggestionPool.find(item=>item.id===car.id);
+   return {...car,imageUrl:listing?.imageUrl??car.imageUrl,biddingAmount:listing?.biddingAmount};
+ });
  const suggested=suggestionPool.filter(car=>!list.items.some(current=>current.id===car.id)).slice(0,8);
  const focusFilter=(id:string)=>{
    if(window.matchMedia('(max-width:760px)').matches)setOpen(true);

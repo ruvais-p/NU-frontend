@@ -40,11 +40,6 @@
   z-index: 2;
   margin-top: auto;
 }
-.carousel-card button.bidButton {
-  grid-column: 1 / -1;
-  width: calc(100% - 24px);
-  margin: 0 12px 12px;
-}
 .bidButton .bidAmount, .bidSummary .bidAmount {
   color: #ff454b;
   font-size: 23px;
@@ -63,3 +58,24 @@
   .otpDialog[open] { animation: dialogEnter .16s ease-out; }
   @keyframes dialogEnter { from { opacity: 0; transform: translateY(6px); } }
 }
+
+.certified-photo-badge {
+  position: absolute;
+  bottom: 8px;
+  left: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  max-width: calc(100% - 16px);
+  padding: 4px 8px;
+  border: 1px solid #e3dcdd;
+  border-radius: 6px;
+  background: #fff;
+  color: #342c2c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  text-align: left;
+  pointer-events: none;
+}
+.certified-photo-badge svg { flex: none; color: #a10f18; }

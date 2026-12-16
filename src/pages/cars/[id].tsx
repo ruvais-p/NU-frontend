@@ -53,7 +53,7 @@ export default function Detail({car}:{car:Listing}){return <ListingPage key={car
 function ListingPage({car:c}:{car:Listing}){
  const d=c.detail||{}, report=d.report;
  const title=[c.year,c.make,c.model,c.variant].join(' ');
- const photos=d.gallery?.length?d.gallery:[{caption:'Vehicle image',src:'/assets/images/test_car.avif'}];
+ const photos=d.gallery || [];
  const [tab,setTab]=useState('Overview');
  const [loan,setLoan]=useState(Math.round(c.price*.8)),[months,setMonths]=useState(60),[rate,setRate]=useState(9.5);
  const monthly=rate/1200,emi=Math.round(loan*monthly/(1-Math.pow(1+monthly,-months)));
@@ -68,14 +68,14 @@ function ListingPage({car:c}:{car:Listing}){
  <BidButton car={c}/>
  {(["Booking", "Test drive"] as const).map(kind => (
    <button key={kind} type="button" aria-haspopup="dialog" disabled={busy || c.status !== "In stock"}
-     className={kind === "Booking" ? "cta dark" : "cta"}
+     className={kind === "Booking" ? "cta book-now" : "cta"}
      onClick={event => {
        setLoanForm(false);
        setNotice("");
        openRequest({ kind, id: c.id, title, trigger: event.currentTarget });
      }}>
-     {kind === "Booking" ? "BOOK NOW" : "FREE TEST DRIVE"}
-     {kind === "Booking" && !!d.token && <small>Refundable {money(d.token)} token</small>}
+     {kind === "Booking" ? "Book now" : "Free test drive"}
+     {kind === "Booking" && !!d.token && <small>Refundable {money(d.token)} booking token</small>}
    </button>
  ))}
  {loanForm && <form className="enquiry" onSubmit={async event => {

@@ -734,3 +734,164 @@ body:has(.photo-viewer[open]) { overflow:hidden; }
     scroll-snap-align:start;
   }
 }
+
+/* NU showroom refinements */
+.vd {
+  --gutter: 32px;
+  --gap: 24px;
+  --line: #e3e4e6;
+  background: #f6f6f5;
+}
+.vd-layout {
+  max-width: 1440px;
+  gap: 24px 32px;
+  padding-block: 28px 40px;
+  align-items: start;
+}
+.vd-content { gap: 20px; }
+.vd .panel, .section-nav { border-radius: 12px; }
+.vd .gallery { border-color: #dedfe1; }
+.hero-photo { background: #ecebea; }
+.hero-photo :is(.prev,.next) {
+  background: #fffffff0;
+  color: #252424;
+  box-shadow: 0 2px 8px #1112;
+  transition: background-color 140ms ease, transform 140ms ease;
+}
+.hero-photo :is(.prev,.next):hover {
+  background: white;
+  transform: translateY(-50%) scale(1.04);
+}
+.thumbs { gap: 8px; padding: 12px; }
+.thumbs button { border-width: 2px; }
+.booking {
+  border-color: #d9dadd !important;
+  box-shadow: 0 4px 16px #1717170c !important;
+}
+.booking .offer {
+  background: #242426;
+  color: #fff;
+  padding: 12px 20px;
+  font-weight: 500;
+}
+.booking .offer span {
+  color: #f1d7a3;
+  background: #ffffff14;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+}
+.booking-body { padding: 20px; gap: 16px; }
+.booking h1 { font-size: 25px; line-height: 1.28; letter-spacing: -0.02em; }
+.booking-body > p { color: #515157; line-height: 1.65; }
+.booking .hub { gap: 4px; padding: 4px 0 16px; }
+.booking .hub small, .booking-price del { color: #6a6a70; }
+.booking .hub b { font-size: 16px; font-weight: 500; }
+.booking-price { gap: 2px 12px; align-items: center; }
+.vd .booking-price .price {
+  font-size: clamp(30px,2.4vw,36px);
+  line-height: 1.2;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+}
+.booking-price del { font-variant-numeric: tabular-nums; }
+.booking .emi-row {
+  padding: 14px 16px;
+  border-color: #e2e3e5;
+  border-radius: 8px;
+  gap: 8px;
+}
+.booking .emi-row b { margin-top: 2px; font-size: 16px; font-variant-numeric: tabular-nums; }
+.booking .emi-row a, .finance a { color: #a10f18; font-weight: 500; }
+.vd .booking .cta {
+  width: 100%;
+  min-height: 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 8px;
+  padding: 10px 16px;
+  transition: background-color 140ms ease, box-shadow 140ms ease;
+}
+.vd .booking .cta.book-now {
+  min-height: 54px;
+  background: #a10f18;
+  color: #fff;
+  font-size: 17px;
+  font-weight: 600;
+  box-shadow: inset 0 -2px #6f0810;
+}
+.vd .booking .cta.book-now:hover:enabled { background: #870d15; }
+.vd .booking .cta:focus-visible, .vd .share button:focus-visible,
+.thumbs button:focus-visible {
+  outline: 3px solid #a10f18;
+  outline-offset: 3px;
+}
+.vd .booking .cta.book-now small {
+  color: #f9e7e7;
+  font-size: 12px;
+  font-weight: 400;
+}
+.vd .booking .cta:disabled {
+  background: #77787b;
+  color: #fff;
+  box-shadow: none;
+}
+.booking .share { padding-top: 16px; }
+.share-label { color: #53535a; font-weight: 500; }
+.share-actions { gap: 8px; }
+.share-actions button {
+  min-height: 40px;
+  border: 1px solid #dedfe2;
+  border-radius: 7px;
+  padding: 8px 12px;
+  background: white;
+  font-weight: 400 !important;
+}
+.share-actions button:hover { background: #f2f2f2; }
+.vd .panel:not(.gallery,.booking) { padding: 24px; }
+.vd h2 { font-weight: 500; line-height: 1.35; }
+.vd .section-nav {
+  gap: 8px 20px;
+  padding: 12px 20px;
+  border-color: #e1e2e4;
+}
+.vd .section-nav a { padding-block: 5px; }
+.vd .section-nav a.selected { color: #981018; font-weight: 600; }
+.vd .facts { gap: 10px; }
+.vd .facts > div { border-radius: 8px; padding: 14px; }
+.vd .equipment-list li { min-height: 40px; }
+.vd .share-actions svg { color: inherit; }
+@media (max-width: 900px) {
+  .vd-layout { gap: 20px; padding-block: 20px 32px; }
+  .vd .booking { max-height: none; }
+}
+@media (max-width: 600px) {
+  .vd { --gutter: 16px; --gap: 16px; }
+  .vd-layout { padding-block: 12px 24px; gap: 16px; }
+  .vd .booking-body { padding: 16px; gap: 14px; }
+  .vd .booking h1 { font-size: 22px; }
+  .vd .booking-price .price { font-size: 32px; }
+  .vd .booking .cta.book-now { min-height: 54px; }
+  .vd .section-nav { gap: 8px 14px; padding: 10px 12px; }
+  .vd .panel:not(.gallery,.booking) { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo :is(.prev,.next), .vd .booking .cta { transition: none; }
+}
+
+.vd-similar .photo-actions {
+  inset: auto 8px 8px;
+  justify-content: flex-start;
+}
+.vd-similar .photo-actions .bidButton {
+  min-height: 36px;
+}
+.vd-similar .photo:has(.bidButton) > .certified-photo-badge {
+  display: none;
+}

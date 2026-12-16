@@ -1,3 +1,5 @@
+import {CertifiedBadge} from '../components/CertifiedBadge';
+import {useState} from "react";
 import {ArrowRight, BadgeCheck, ChevronDown, Eye, MapPin, PiggyBank, ShieldCheck, Sparkles, Tag} from "lucide-react";
 import {SiteFooter} from "../components/SiteFooter";
 import {SiteHeader} from "../components/SiteHeader";
@@ -5,9 +7,28 @@ import Head from "next/head";
 import Script from "next/script";
 import styles from "../styles/landing.module.css";
 import {SaveButton} from "../components/Wishlist";
+import {api, money, type Car} from "../catalogue/api";
+import type {GetServerSideProps} from "next";
 
 
-export default function Home(){return <><Head>
+type FeaturedCar = Pick<Car, "id"|"year"|"make"|"model"|"variant"|"price"|"km"|"fuel"|"gear"|"rto"|"city"|"status"|"biddingAmount"> & {imageUrl?:string};
+type BodyType = {type:string;count:number;cars:{id:string;year:number;make:string;model:string;variant:string;price:number;km:number;imageUrl:string|null}[]};
+type HomeProps = {featured: FeaturedCar[];bodyTypes:BodyType[]};
+export const getServerSideProps:GetServerSideProps<HomeProps>=async()=>{
+  try {
+    const [result,types]=await Promise.all([
+      api<{items:HomeProps["featured"]}>("/featured-vehicles"),
+      api<{items:BodyType[]}>("/vehicle-types"),
+    ]);
+    return {props:{featured:result.items,bodyTypes:types.items}};
+  } catch {
+    return {props:{featured:[],bodyTypes:[]}};
+  }
+};
+export default function Home({featured = [],bodyTypes=[]}:HomeProps){
+  const [selectedType,setSelectedType]=useState("Sedan");
+  const selected=bodyTypes.find(item=>item.type===selectedType);
+  return <><Head>
   <meta charSet="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>NU by Nippon — Buy Nippon Verified Used Cars | nubynippon</title>
@@ -84,243 +105,75 @@ export default function Home(){return <><Head>
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-8">
             <div>
               <h2 className="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Featured Nippon Verified cars</h2>
-              <p className="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Handpicked, inspection-certified cars in Bengaluru with fixed no-haggle pricing.</p>
             </div>
-
+            <a href="/used-cars" className="inline-flex items-center gap-2 text-light-primary font-label">
+              Browse all cars <ArrowRight size="1em" aria-hidden="true"/>
+            </a>
           </div>
-
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-md items-stretch">
-            {/* Car 1 */}
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-model="Hyundai Creta" data-year="2022" data-price="Above ₹10 lakh" data-distance="20,000–40,000 km" data-body="SUV" data-gear="Automatic" data-fuel="Petrol" data-city="Bengaluru" className="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
-              <div className="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2022 Hyundai Creta SX" className="w-full h-full object-contain p-[5px]"/>
-                <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Festive Offer</span>
-                <SaveButton id="nu-demo-1" label="2022 Hyundai Creta SX"/>
-              </div>
-              <div className="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
-                <div className="flex flex-col gap-gutter-xs">
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2022 Creta</h3>
-                    <div className="flex items-baseline gap-gutter-xs shrink-0">
-                      <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹13.80L</span>
-                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹13.45 L</span>
-                    </div>
+            {featured.map(car => {
+              const title = `${car.year} ${car.make} ${car.model} ${car.variant}`;
+              return <article key={car.id} className="flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden">
+                <a href={"/cars/"+car.id} aria-label={"View "+title} className="group">
+                  <div className="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
+                    {car.imageUrl && <img loading="lazy" decoding="async" src={car.imageUrl} alt="" onError={event => { event.currentTarget.style.visibility = "hidden"; }} className="w-full h-full object-contain p-1"/>}
+                    <CertifiedBadge/>
+                    <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface-variant font-label text-label-sm">{car.status}</span>
                   </div>
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">SX (O)</span>
-                    <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹22,490/m*</span>
+                </a>
+                <div className="flex flex-col flex-1 gap-3 p-4">
+                  <div className="grid min-w-0 gap-1 text-left">
+                    <h3 className="truncate text-left font-headline text-title-md text-light-on-surface">{car.year} {car.make} {car.model}</h3>
+                    <strong className="shrink-0 font-body text-title-md text-light-on-surface tabular-nums">{money(car.price)}</strong>
                   </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-gutter-xs">
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">24.8K km</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Auto</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA01</span>
-                </div>
-
-                <div className="flex items-center justify-between gap-gutter-xs">
-                  <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
-                    <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">Indiranagar</span>
+                  <div className="flex justify-between gap-2 text-body-sm text-light-on-surface-variant">
+                    <span>{car.variant}</span><span>{car.rto}</span>
                   </div>
-                  <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <BadgeCheck size="1em" className="text-label-sm text-nu-red" aria-hidden="true"/>
-                    <span>Nippon Assured</span>
-                  </span>
-                </div>
-
-                <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <Sparkles size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
-                  <span className="font-label text-label-sm" data-design-text-token="label-sm">Pre-fitted upgrades · 200-Pt Check</span>
-                </footer>
-              </div>
-            </article>
-
-            {/* Car 2 */}
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-model="Honda City" data-year="2021" data-price="Above ₹10 lakh" data-distance="20,000–40,000 km" data-body="Sedan" data-gear="Automatic" data-fuel="Petrol" data-city="Bengaluru" className="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
-              <div className="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2021 Honda City ZX" className="w-full h-full object-contain p-[5px]"/>
-                <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Festive Offer</span>
-                <SaveButton id="nu-demo-2" label="2021 Honda City ZX"/>
-              </div>
-              <div className="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
-                <div className="flex flex-col gap-gutter-xs">
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2021 City</h3>
-                    <div className="flex items-baseline gap-gutter-xs shrink-0">
-                      <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹11.55L</span>
-                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹11.20 L</span>
-                    </div>
+                  <div className="flex flex-wrap gap-2 text-label-sm text-light-on-surface-variant">
+                    {[Math.round(car.km/1000)+"K km",car.fuel,car.gear].map(value=><span key={value} className="rounded-full bg-light-surface-container px-2 py-1">{value}</span>)}
                   </div>
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">ZX CVT</span>
-                    <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹18,740/m*</span>
+                  <div className="mt-auto flex items-center justify-between gap-2 border-t border-light-outline-variant pt-3">
+                    <span className="flex min-w-0 items-center gap-1 text-label-sm text-light-on-surface-variant"><MapPin size="1em" aria-hidden="true"/><span className="truncate">{car.city}</span></span>
+                    <SaveButton id={car.id} label={title}/>
                   </div>
                 </div>
-
-                <div className="flex flex-wrap items-center gap-gutter-xs">
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">31.2K km</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Auto</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA03</span>
-                </div>
-
-                <div className="flex items-center justify-between gap-gutter-xs">
-                  <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
-                    <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">Whitefield</span>
-                  </div>
-                  <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <BadgeCheck size="1em" className="text-label-sm text-nu-red" aria-hidden="true"/>
-                    <span>Nippon Assured</span>
-                  </span>
-                </div>
-
-                <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <ShieldCheck size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
-                  <span className="font-label text-label-sm" data-design-text-token="label-sm">1-Year Warranty · Free RC</span>
-                </footer>
-              </div>
-            </article>
-
-            {/* Car 3 */}
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-model="Maruti Suzuki Baleno" data-year="2023" data-price="₹8–10 lakh" data-distance="Under 20,000 km" data-body="Hatchback" data-gear="Manual" data-fuel="Petrol" data-city="Bengaluru" className="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
-              <div className="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2023 Maruti Baleno Alpha" className="w-full h-full object-contain p-[5px]"/>
-                <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Ends today</span>
-                <SaveButton id="nu-demo-3" label="2023 Maruti Baleno Alpha"/>
-              </div>
-              <div className="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
-                <div className="flex flex-col gap-gutter-xs">
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2023 Baleno</h3>
-                    <div className="flex items-baseline gap-gutter-xs shrink-0">
-                      <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹8.40L</span>
-                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹8.15 L</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Alpha</span>
-                    <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹13,620/m*</span>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-gutter-xs">
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">14.5K km</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA05</span>
-                </div>
-
-                <div className="flex items-center justify-between gap-gutter-xs">
-                  <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
-                    <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">HSR Layout</span>
-                  </div>
-                  <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-primary-container text-light-on-primary-container font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <Tag size="1em" className="text-label-sm text-light-primary" aria-hidden="true"/>
-                    <span>Budget</span>
-                  </span>
-                </div>
-
-                <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <Sparkles size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
-                  <span className="font-label text-label-sm" data-design-text-token="label-sm">Pre-fitted upgrades · Nippon Checked</span>
-                </footer>
-              </div>
-            </article>
-
-            {/* Car 4 */}
-            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" data-model="Tata Nexon" data-year="2022" data-price="Above ₹10 lakh" data-distance="20,000–40,000 km" data-body="SUV" data-gear="Manual" data-fuel="Petrol" data-city="Bengaluru" className="car-card flex flex-col h-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant overflow-hidden transition-shadow duration-state-change ease-state-change hover:shadow-md">
-              <div className="relative aspect-[4/3] bg-light-surface-container-low overflow-hidden">
-                <img loading="lazy" decoding="async" src="/assets/images/test_car.avif" alt="2022 Tata Nexon XZ+" className="w-full h-full object-contain p-[5px]"/>
-                <span className="absolute top-3 left-3 inline-flex items-center px-2.5 py-1 rounded-full bg-light-surface border border-light-primary text-light-primary font-label text-label-sm" data-design-text-token="label-sm">Festive Offer</span>
-                <SaveButton id="nu-demo-4" label="2022 Tata Nexon XZ+"/>
-              </div>
-              <div className="flex flex-col flex-1 justify-between p-4 gap-gutter-sm">
-                <div className="flex flex-col gap-gutter-xs">
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <h3 className="font-headline text-title-md text-light-on-surface" data-design-text-token="title-md">2022 Nexon</h3>
-                    <div className="flex items-baseline gap-gutter-xs shrink-0">
-                      <span className="font-label text-label-sm text-light-on-surface-variant line-through tabular-nums" data-design-text-token="label-sm">₹10.95L</span>
-                      <span className="font-body text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">₹10.65 L</span>
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between gap-gutter-xs">
-                    <span className="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">XZ+</span>
-                    <span className="font-label text-label-sm text-light-on-surface-variant tabular-nums" data-design-text-token="label-sm">EMI ₹17,810/m*</span>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-gutter-xs">
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm tabular-nums" data-design-text-token="label-sm">28.1K km</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Petrol</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">Manual</span>
-                  <span className="px-2 py-1 rounded-full bg-light-surface-container text-light-on-surface font-label text-label-sm" data-design-text-token="label-sm">KA04</span>
-                </div>
-
-                <div className="flex items-center justify-between gap-gutter-xs">
-                  <div className="flex items-center gap-gutter-xs text-light-on-surface-variant min-w-0">
-                    <MapPin size="1em" className="text-body-md text-light-on-surface-variant shrink-0" aria-hidden="true"/>
-                    <span className="font-label text-label-sm truncate" data-design-text-token="label-sm">Koramangala</span>
-                  </div>
-                  <span className="inline-flex items-center gap-gutter-xs px-2 py-0.5 rounded bg-light-secondary text-light-on-secondary font-label text-label-sm shrink-0" data-design-text-token="label-sm">
-                    <BadgeCheck size="1em" className="text-label-sm text-nu-red" aria-hidden="true"/>
-                    <span>Nippon Assured</span>
-                  </span>
-                </div>
-
-                <footer className="pt-2.5 border-t border-light-outline-variant flex items-center gap-gutter-xs text-light-on-surface">
-                  <ShieldCheck size="1em" className="text-body-md text-light-primary shrink-0" aria-hidden="true"/>
-                  <span className="font-label text-label-sm" data-design-text-token="label-sm">200-Pt Report · 5-Day Return</span>
-                </footer>
-              </div>
-            </article>
+              </article>;
+            })}
           </div>
-          <p id="car-results" role="status" className="mt-3"></p>
+        </div>
+      </section>
+
+      {/* Browse by body style */}
+      <section className="bg-light-surface-container-low border-y border-light-outline-variant">
+        <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-section">
+          <p id="car-results" role="status" className="mt-3" />
           <button id="clear-filters" type="button" hidden className="underline">Clear filters</button>
-          <div className="my-10 text-center">
+          <div className="my-8 text-center">
             <h3 className="font-headline text-headline-sm text-light-on-surface">A car for every kind of journey</h3>
             <p className="mt-2 font-body text-body-md text-light-on-surface-variant">Explore trusted options by body style, then find the right fit for you.</p>
           </div>
           <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 max-w-xl mx-auto" role="group" aria-label="Browse by body style">
-              {[
-                ["sedan", "Sedan", 1],
-                ["hatchback", "Hatchback", 1],
-                ["suv", "SUV", 2],
-                ["muv", "MUV", 0],
-              ].map(([style, label, count]) => (
-                <button key={style} type="button" className="body-style-option flex min-w-16 flex-col items-center gap-2 bg-transparent px-4 py-3 text-light-on-surface transition-colors" data-body-style={style} aria-pressed="false">
-                  <span className="relative grid h-16 w-20 place-items-center" aria-hidden="true">
-                    <img className="body-style-icon body-style-icon-black absolute inset-0 h-full w-full object-contain" src={`/assets/icons/car_type/${style}_black.png`} alt=""/>
-                    <img className="body-style-icon body-style-icon-red absolute inset-0 hidden h-full w-full object-contain" src={`/assets/icons/car_type/${style}_red.png`} alt=""/>
-                  </span>
-                  <span className="font-label text-label-md">{label}</span>
-                  <span className="font-body text-body-md text-light-on-surface-variant">{count} featured {count === 1 ? "car" : "cars"}</span>
-                </button>
-              ))}
-            </div>
+            {bodyTypes.map(({type,count}) => <button key={type} type="button" className="body-style-option flex min-w-16 flex-col items-center gap-2 bg-transparent px-4 py-3 text-light-on-surface transition-colors" data-body-style={type.toLowerCase()} aria-pressed={selectedType===type} onClick={()=>setSelectedType(type)}>
+              <span className="relative grid h-16 w-20 place-items-center" aria-hidden="true">
+                <img className="body-style-icon body-style-icon-black absolute inset-0 h-full w-full object-contain" src={`/assets/icons/car_type/${type.toLowerCase()}_black.png`} alt=""/>
+                <img className="body-style-icon body-style-icon-red absolute inset-0 hidden h-full w-full object-contain" src={`/assets/icons/car_type/${type.toLowerCase()}_red.png`} alt=""/>
+              </span>
+              <span className="font-label text-label-md">{type}</span>
+              <span className="font-body text-body-md text-light-on-surface-variant">{count} available {count===1?"car":"cars"}</span>
+            </button>)}
+          </div>
           <div className="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 rounded-2xl bg-[#f4f4f4] p-4 md:p-5">
-            {[
-              ["2022 Creta", "₹13.45 L", "1.2k"],
-              ["2021 City", "₹11.20 L", "980"],
-              ["2023 Baleno", "₹8.15 L", "1.6k"],
-              ["2022 Nexon", "₹10.65 L", "870"],
-            ].map(([model, price, impressions]) => (
-              <article key={model} className="relative flex min-h-52 flex-col overflow-hidden rounded-2xl bg-white p-4">
-                <img src="/assets/images/test_car.avif" alt={model} className="h-28 w-full object-contain p-[5px]"/>
-                <div className="mt-auto pt-3">
-                  <h3 className="font-headline text-title-md text-light-on-surface">{model}</h3>
-                  <p className="mt-1 font-body text-title-md text-light-on-surface">{price} <span className="font-body text-body-md text-light-on-surface-variant">landed price</span></p>
-                  <p className="mt-1 inline-flex items-center gap-1 font-body text-body-md text-light-on-surface-variant"><Eye size="1em" className="text-body-md" aria-hidden="true"/>{impressions} impressions</p>
-                </div>
-              </article>
-            ))}
+            {selected?.count===0 && <p role="status">No {selected.type} cars currently in stock.</p>}
+            {(selected?.cars ?? []).map(car=><a key={car.id} href={"/cars/"+car.id} className="flex min-w-0 flex-col overflow-hidden rounded-xl border border-light-outline-variant bg-white">
+              <div className="relative aspect-[16/9] bg-light-surface-container-low">
+                {car.imageUrl && <img src={car.imageUrl} alt="" onError={event => { event.currentTarget.style.visibility = "hidden"; }} className="h-full w-full object-contain" loading="lazy"/>}
+                <CertifiedBadge/>
+              </div>
+              <div className="min-w-0 p-4 text-left"><h3 className="truncate text-left font-headline text-title-md text-light-on-surface">{car.year} {car.make} {car.model}</h3><p className="mt-1 text-body-sm text-light-on-surface-variant">{car.variant} · {Math.round(car.km/1000)}K km</p><p className="mt-1 font-body text-title-md text-light-on-surface">{money(car.price)}</p></div>
+            </a>)}
           </div>
           <div className="mt-8 text-center">
-            <p className="font-body text-body-md text-light-on-surface-variant">Explore Nippon-verified cars trusted by thousands of families over the past two decades.</p>
-            <a id="body-style-cta" href="/used-cars?bodyType=sedan" className="mt-4 inline-flex items-center justify-center rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-white transition-colors hover:bg-light-primary/90">Explore Sedan</a>
+            <a id="body-style-cta" href={selected ? "/used-cars?availability=in-stock&bodyType="+selected.type.toLowerCase() : "/used-cars"} className="inline-flex items-center justify-center rounded-full bg-light-primary px-6 py-3 font-label text-label-lg text-white transition-colors hover:bg-light-primary/90">Explore {selected?.type ?? "cars"}</a>
           </div>
         </div>
       </section>

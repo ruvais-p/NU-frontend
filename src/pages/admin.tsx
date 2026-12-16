@@ -142,6 +142,37 @@ const columns: Record<string, string[]> = {
   checks: ["Check", "Result"],
 };
 const maps = ["overview", "specs", "checks"];
+const listingTemplates: Record<string, string[][]> = {
+  gallery: [["Front three-quarter view", ""]],
+  reasons: [
+    ["Pre-fitted upgrades", ""],
+    ["Fresh tyres", ""],
+    ["Verified service history", ""],
+  ],
+  overview: [
+    ["Registration", ""],
+    ["Insurance", ""],
+    ["Validity", ""],
+  ],
+  specs: [
+    ["Mileage", ""],
+    ["Ground clearance", ""],
+    ["Boot space", ""],
+    ["Displacement", ""],
+  ],
+  systems: [
+    ["Core systems", "", ""],
+    ["Supporting systems", "", ""],
+    ["Interiors & AC", "", ""],
+    ["Exteriors & lights", "", ""],
+    ["Wear & tear", "", ""],
+  ],
+  checks: [
+    ["Engine condition", ""],
+    ["Electrical systems", ""],
+    ["Road test", ""],
+  ],
+};
 function rowsFor(key: string, value: any): string[][] {
   if (!value) return [];
   if (maps.includes(key)) return Object.entries(value) as string[][];
@@ -165,25 +196,18 @@ function Editor({
 }) {
   const can = (key: string) => user.permissions.includes(key);
   const [vehicle, V] = useState<Fields>(entry.vehicle);
-  const [original, setOriginal] = useState<Fields>(entry.sharedValues);
   useInventoryUpdates<Fields>(
     entry.existing ? "vehicles/" + entry.vehicle.id : null,
     busy,
     api,
-    ({ sharedValues }) => {
-      const next = { ...vehicle };
-      const baseline = { ...original };
-      for (const key of sharedFields) {
-        if (
-          vehicle[key] === original[key] ||
-          vehicle[key] === sharedValues[key]
-        ) {
-          next[key] = baseline[key] = sharedValues[key];
-        }
-      }
-      V(next);
-      setOriginal(baseline);
-    },
+    (fresh) =>
+      V((current: Fields) => ({
+        ...fresh.vehicle,
+        ...Object.fromEntries(
+          Object.keys(current).filter((key) => ["branchId", "bodyType", "family", "gear", "rto", "city", "status", "waitlist", "equipment", "biddingAmount"].includes(key))
+            .map((key) => [key, current[key]]),
+        ),
+      })),
   );
   const [biddingAmount, setBiddingAmount] = useState(
     String(entry.vehicle.biddingAmount ?? ""),
@@ -197,7 +221,7 @@ function Editor({
     benefits: d.benefits || [],
     plans: d.plans || [],
   });
-  const [inspection, I] = useState(!!d.report);
+  const [inspection, I] = useState(!!d.report || !entry.existing);
   const [report, R] = useState<Fields>({
     score: d.report?.score ?? 0,
     date: d.report?.date || "",
@@ -205,7 +229,12 @@ function Editor({
   });
   const [rows, S] = useState<Record<string, string[][]>>(() =>
     Object.fromEntries(
-      Object.keys(columns).map((k) => [k, rowsFor(k, d[k] ?? d.report?.[k])]),
+      Object.keys(columns).map((k) => {
+        const rows = rowsFor(k, d[k] ?? d.report?.[k]);
+        return [k, rows.length || entry.existing
+          ? rows
+          : listingTemplates[k].map((row) => [...row])];
+      }),
     ),
   );
   const [error, E] = useState("");
@@ -269,7 +298,6 @@ function Editor({
       }
     const clean = (a: string[]) => a.map((v) => v.trim()).filter(Boolean);
     onSave({
-      sharedValues: original,
       vehicle: {
         ...vehicle,
         biddingAmount: biddingAmount ? Number(biddingAmount) : undefined,
@@ -324,10 +352,11 @@ function Editor({
           !can("stock") || (!user.admin && entry.vehicle.status === "Booked")
         }
         admin={user.admin}
+        hideShared
       />
       <FieldsForm
         record={Object.fromEntries(
-          ["id", "variant", "year", "price", "km", "waitlist"].map((k) => [
+          ["id", "waitlist"].map((k) => [
             k,
             vehicle[k],
           ]),
@@ -335,13 +364,12 @@ function Editor({
         update={(fields) => V({ ...vehicle, ...fields })}
         locked={entry.existing || !!entry.registerVersion}
         disabledKeys={[
-          entry.existing && !can("price") ? "price" : "",
           !can("stock") ? "waitlist" : "",
         ]}
       />
       <h2>Listing details</h2>
       <label className={styles.bidField}>
-        Bidding amount (₹)
+        Opening Prize (₹)
         <input
           type="number"
           min={1}
@@ -355,7 +383,7 @@ function Editor({
         />
       </label>
       <small id="bid-hint">
-        Leave blank to hide bidding on the card and car page.
+        Leave blank to hide the opening prize on car listings.
       </small>
       <FieldsForm record={details} update={D} />
       {["gallery", "reasons", "overview", "specs"].map(table)}
@@ -840,7 +868,7 @@ export default function Admin() {
                       <td>
                         {money(c.price)}
                         {c.biddingAmount && (
-                          <small>Bidding {money(c.biddingAmount)}</small>
+                          <small>Opening Prize {money(c.biddingAmount)}</small>
                         )}
                       </td>
                       <td>{c.status}</td>

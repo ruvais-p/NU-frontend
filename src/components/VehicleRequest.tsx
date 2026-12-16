@@ -39,7 +39,7 @@ export function BidButton({ car }: { car: BidVehicle }) {
     <button type="button" className="bidButton" aria-haspopup="dialog"
       aria-label={`Bidding ${money(amount)} for ${title}`}
       onClick={event => open({ kind: "Bidding", id: car.id, title, amount, trigger: event.currentTarget })}>
-      <span>Bidding</span>
+      <span>Opening Prize</span>
       <span className="bidAmount">{money(amount)}</span>
       <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none"
         stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -115,7 +115,7 @@ function RequestDialog(request: Offer & { close: () => void }) {
         <span className="otpEyebrow">NU BY NIPPON · {kind.toUpperCase()}</span>
         <h2 id="request-title">{title}</h2>
         {request.kind === "Bidding" && (
-          <div className="bidSummary">Bidding amount <span className="bidAmount">{money(request.amount)}</span></div>
+          <div className="bidSummary">Opening Prize <span className="bidAmount">{money(request.amount)}</span></div>
         )}
         {step === "checking" && !error && <p role="status">Checking your session…</p>}
         {step === "confirm" && customer && <>

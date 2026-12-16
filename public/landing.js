@@ -44,17 +44,4 @@
       const next = (Math.round(testimonialTrack.scrollLeft / step) + 1) % cards.length;
       testimonialTrack.scrollTo({ left: next * step, behavior: "smooth" });
     }, 3500);
-    const bodyStyleOptions = document.querySelectorAll(".body-style-option");
-    if (bodyStyleOptions.length) {
-      bodyStyleOptions[0].setAttribute("aria-pressed", "true");
-      document.querySelector("#body-style-cta").textContent = `Explore ${bodyStyleOptions[0].querySelector(".font-label").textContent}`;
-    }
-    bodyStyleOptions.forEach(option => {
-      option.addEventListener("click", () => {
-        const isSelected = option.getAttribute("aria-pressed") !== "true";
-        document.querySelector("#body-style-cta").href = isSelected ? "/used-cars?bodyType="+option.dataset.bodyStyle : "/used-cars";
-        document.querySelectorAll(".body-style-option").forEach(item => item.setAttribute("aria-pressed", String(item === option && isSelected)));
-        document.querySelector("#body-style-cta").textContent = isSelected ? `Explore ${option.querySelector(".font-label").textContent}` : "Explore cars";
-      });
-    });
 })();

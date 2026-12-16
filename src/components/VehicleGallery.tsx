@@ -3,8 +3,7 @@ import {useRef, useState, type SyntheticEvent} from 'react';
 type Photo = {src: string; caption: string};
 
 function fallback(event: SyntheticEvent<HTMLImageElement>) {
-  const image = event.currentTarget;
-  if (!image.src.endsWith('/assets/images/test_car.avif')) image.src = '/assets/images/test_car.avif';
+  event.currentTarget.style.visibility = 'hidden';
 }
 
 export function VehicleGallery({photos, title, assured}: {photos: Photo[]; title: string; assured?: boolean}) {
@@ -23,10 +22,11 @@ export function VehicleGallery({photos, title, assured}: {photos: Photo[]; title
   function arrow(step: number) {
     return <button type="button" className={step < 0 ? 'prev' : 'next'} aria-label={step < 0 ? 'Previous photo' : 'Next photo'} onClick={() => move(step)}>{step < 0 ? '‹' : '›'}</button>;
   }
+  if (!photo) return <section className="gallery panel" aria-label="No vehicle photos available"/>;
   return <section className="gallery panel" aria-label="Vehicle photos">
     <div className="hero-photo">
       <button type="button" className="open-photo" aria-label={'Enlarge photo: ' + photo.caption} aria-haspopup="dialog" onClick={() => open(index)}>
-        <img src={photo.src} alt={title + ' · ' + photo.caption} onError={fallback}/>
+        <img key={photo.src} src={photo.src} alt={title + ' · ' + photo.caption} onError={fallback}/>
       </button>
       {assured && <b className="assured">✓ Nippon Assured</b>}
       {multiple && <>{arrow(-1)}{arrow(1)}</>}
@@ -44,7 +44,7 @@ export function VehicleGallery({photos, title, assured}: {photos: Photo[]; title
       }
     }}>
       <button type="button" className="close-viewer" aria-label="Close gallery" onClick={() => dialog.current?.close()}>×</button>
-      <img className="enlarged-photo" src={photo.src} alt={title + ' · ' + photo.caption} onError={fallback}/>
+      <img className="enlarged-photo" key={photo.src} src={photo.src} alt={title + ' · ' + photo.caption} onError={fallback}/>
       <div className="viewer-controls">
         {multiple && arrow(-1)}
         <p aria-live="polite">{photo.caption} <small>{counter}</small></p>

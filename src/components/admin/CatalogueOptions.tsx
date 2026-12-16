@@ -176,12 +176,14 @@ export function Settings({
 export function VehicleOptions({
   stockLocked = false,
   admin = false,
+  hideShared = false,
   record: r,
   choices: s,
   update,
 }: {
   stockLocked?: boolean;
   admin?: boolean;
+  hideShared?: boolean;
   record: Record<string, any>;
   choices: Choices;
   update: (v: Record<string, any>) => void;
@@ -270,15 +272,15 @@ export function VehicleOptions({
   return (
     <>
       <div className={styles.grid}>
-        {select("make", "Brand", [...s.topBrands, ...s.otherBrands], "model")}
-        {select("model", "Model", s.models[r.make] || [])}
+        {!hideShared && select("make", "Brand", [...s.topBrands, ...s.otherBrands], "model")}
+        {!hideShared && select("model", "Model", s.models[r.make] || [])}
         {select("bodyType", "Body type", s.bodyType)}
-        {select("fuel", "Fuel type", s.fuel)}
+        {!hideShared && select("fuel", "Fuel type", s.fuel)}
         {select("color", "Colour", s.color)}
         {select("family", "Transmission", Object.keys(s.transmissions), "gear")}
         {select("gear", "Gearbox", s.transmissions[r.family] || [])}
-        {select("seats", "Seats", s.seats)}
-        {threshold &&
+        {!hideShared && select("seats", "Seats", s.seats)}
+        {!hideShared && threshold &&
           !s.seats.some(
             (v: string) => !v.includes("+") && parseInt(v) === r.seats,
           ) && (
@@ -295,7 +297,7 @@ export function VehicleOptions({
               />
             </label>
           )}
-        {select("owner", "Owner", s.owner)}
+        {!hideShared && select("owner", "Owner", s.owner)}
         {select("rto", "RTO", s.rto)}
         {select("city", "City", s.city)}
         {select(
