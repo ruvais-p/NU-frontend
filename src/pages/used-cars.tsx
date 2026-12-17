@@ -1,3 +1,6 @@
+import Link from "next/link";
+import {useRouter} from 'next/router';
+import {NuBenefits} from "../components/NuBenefits";
 import {SiteFooter} from "../components/SiteFooter";
 import {SiteHeader} from '../components/SiteHeader';
 import Head from 'next/head';
@@ -7,26 +10,39 @@ import {api, Filters, Results,slug,money} from '../catalogue/api';
 import {Cards,CarCarousel} from '../components/Cards';
 import type {CarouselCar} from '../components/Cards';
 
-type Props={filters:Filters;results:Results;recommendations:Results;query:string};
+type Props={filters:Filters;results:Results;recommendations:Results|null;query:string};
 function isCarouselCar(value:unknown):value is CarouselCar{
  if(!value||typeof value!=='object')return false;
  const car=value as Partial<CarouselCar>;
- return typeof car.id==='string'&&typeof car.year==='number'&&typeof car.make==='string'&&typeof car.model==='string'&&typeof car.variant==='string'&&typeof car.km==='number'&&typeof car.fuel==='string'&&typeof car.family==='string'&&typeof car.price==='number'&&typeof car.city==='string'&&typeof car.rto==='string'&&typeof car.imageUrl==='string';
+ return typeof car.id==='string'&&typeof car.year==='number'&&typeof car.make==='string'&&typeof car.model==='string'&&typeof car.variant==='string'&&typeof car.km==='number'&&typeof car.fuel==='string'&&typeof car.family==='string'&&typeof car.price==='number'&&typeof car.city==='string'&&typeof car.rto==='string'&&(car.imageUrl==null||typeof car.imageUrl==='string');
+}
+function catalogueParams(url:string){
+ const source=new URL(url,'http://localhost').searchParams;
+ source.delete('page');source.set('limit','100');
+ source.sort();
+ return source;
 }
 export const getServerSideProps:GetServerSideProps<Props>=async({resolvedUrl})=>{
- const source=new URLSearchParams(new URL(resolvedUrl,'http://localhost').search);
- source.delete('page');source.set('limit','100');
- const query=source.toString();
- const [filters,results,recommendations]=await Promise.all([api<Filters>('/vehicle-filters'),api<Results>('/vehicles?'+query),api<Results>('/vehicles?limit=100')]);
+ const query=catalogueParams(resolvedUrl).toString();
+ const [filters,results,recommendations]=await Promise.all([
+   api<Filters>('/vehicle-filters'),api<Results>('/vehicles?'+query),
+   query==='limit=100'?null:api<Results>('/vehicles?limit=100'),
+ ]);
  return {props:{filters,results,recommendations,query}};
 };
 export default function Catalogue({filters:f,results,recommendations,query}:Props){
- const [params,setParams]=useState(()=>new URLSearchParams(query)),[list,setList]=useState(results);
+ const router=useRouter();
+ const params=router.isReady?catalogueParams(router.asPath):new URLSearchParams(query);
+ const encoded=params.toString();
+ const [filteredResults,setList]=useState(results);
+ const list=encoded===query?results:filteredResults;
  const [error,setError]=useState(''),[loading,setLoading]=useState(false),[brand,setBrand]=useState(''),[open,setOpen]=useState(false);
  const [alertPhone,setAlertPhone]=useState(''),[alertMessage,setAlertMessage]=useState('');
  const [recentCars,setRecentCars]=useState<CarouselCar[]>([]);
- const initial=useRef<string|null>(query), panel=useRef<HTMLElement>(null),openButton=useRef<HTMLButtonElement>(null);
- const [search,setSearch]=useState(params.get('q')||'');
+ const panel=useRef<HTMLElement>(null),openButton=useRef<HTMLButtonElement>(null);
+ const searchQuery=params.get('q')||'';
+ const [search,setSearch]=useState(searchQuery);
+ useEffect(()=>{setSearch(searchQuery);},[searchQuery]);
  useEffect(()=>{try{const recent=JSON.parse(localStorage.getItem('nu-recent-cars')||'[]');if(Array.isArray(recent))setRecentCars(recent.filter(isCarouselCar));}catch{setRecentCars([]);}},[]);
  const offerStrip=useRef<HTMLDivElement>(null);
  useEffect(()=>{
@@ -70,27 +86,22 @@ export default function Catalogue({filters:f,results,recommendations,query}:Prop
      autoplay.removeEventListener('change',schedule);
    };
  },[]);
- const encoded=params.toString();
  useEffect(()=>{
-   if(initial.current===encoded){initial.current=null;return;}
+   if(query===encoded){setError('');setLoading(false);return;}
    const controller=new AbortController();setLoading(true);setError('');
    api<Results>('/vehicles?'+encoded,{signal:controller.signal}).then(r=>{if(!controller.signal.aborted)setList(r);})
     .catch(e=>{if(!controller.signal.aborted)setError(e.message);})
     .finally(()=>{if(!controller.signal.aborted)setLoading(false);});
    return ()=>controller.abort();
- },[encoded]);
- useEffect(()=>{
-   const back=()=>{const p=new URLSearchParams(location.search);setParams(p);setSearch(p.get('q')||'');};
-   window.addEventListener('popstate',back);return ()=>window.removeEventListener('popstate',back);
- },[]);
+ },[encoded,query]);
  useEffect(()=>{
    if(!open)return;
    document.body.classList.add('filtering');panel.current?.querySelector('button')?.focus();
    const onSize=()=>{if(innerWidth>760)setOpen(false);};window.addEventListener('resize',onSize);
    return ()=>{document.body.classList.remove('filtering');window.removeEventListener('resize',onSize);openButton.current?.focus();};
  },[open]);
- function update(p:URLSearchParams,keepPage=false){if(!keepPage)p.delete('page');p.sort();history.pushState(null,'','/used-cars'+(p.size?'?'+p:''));setParams(p);}
- function single(k:string,v:string){const p=new URLSearchParams(params);if(v)p.set(k,v);else p.delete(k);update(p,k==='page');}
+ function update(p:URLSearchParams){p.delete('page');p.sort();void router.push('/used-cars'+(p.size?'?'+p:''),undefined,{shallow:true,scroll:false});}
+ function single(k:string,v:string){const p=new URLSearchParams(params);if(v)p.set(k,v);else p.delete(k);update(p);}
  function toggle(k:string,v:string){const p=new URLSearchParams(params);if(p.getAll(k).includes(v))p.delete(k,v);else p.append(k,v);update(p);}
  const labels=new Map<string,string>();
  function option(k:string,label:string,v=slug(label),radio=false){
@@ -106,7 +117,7 @@ export default function Catalogue({filters:f,results,recommendations,query}:Prop
    if(n!==price(key))single(key,(key==='minPrice'?n===0:n===f.maxPrice)?'':String(n));
  }
  const chips=Array.from(params).filter(([k])=>k!=='sort'&&k!=='page'&&k!=='limit');
- const suggestionPool=recommendations?.items||[];
+ const suggestionPool=(recommendations??results).items;
  const recentListings=recentCars.map(car=>{
    const listing=suggestionPool.find(item=>item.id===car.id);
    return {...car,imageUrl:listing?.imageUrl??car.imageUrl,biddingAmount:listing?.biddingAmount};
@@ -120,7 +131,7 @@ export default function Catalogue({filters:f,results,recommendations,query}:Prop
      el?.scrollIntoView({behavior:'smooth',block:'center'});
    });
  };
- return <><Head><title>Browse used cars | NU by Nippon</title></Head><SiteHeader focusFilter={focusFilter}/><main className="catalogue-page"><nav aria-label="Breadcrumb"><a href="/">Home</a> / Used cars</nav><h1>Browse used cars</h1>
+ return <><Head><title>Browse used cars | NU by Nippon</title></Head><SiteHeader focusFilter={focusFilter}/><main className="catalogue-page"><nav aria-label="Breadcrumb"><Link href="/">Home</Link> / Used cars</nav><h1>Browse used cars</h1>
  <div className="layout"><aside ref={panel} className={open?'open':''} role={open?'dialog':undefined} aria-modal={open||undefined} aria-label="Vehicle filters" onKeyDown={e=>{if(!open)return;if(e.key==='Escape')setOpen(false);
  const buttons=panel.current!.querySelectorAll('button');if(e.key==='Tab'&&e.shiftKey&&document.activeElement===buttons[0]){e.preventDefault();buttons[buttons.length-1].focus();}else if(e.key==='Tab'&&!e.shiftKey&&document.activeElement===buttons[buttons.length-1]){e.preventDefault();buttons[0].focus();}}}>
  <div className="filter-title"><h2>Filters</h2><button onClick={()=>{setSearch('');const p=new URLSearchParams();if(params.has('sort'))p.set('sort',params.get('sort')!);update(p);}}>Reset</button><button className="mobile" onClick={()=>setOpen(false)}>Close</button></div>
@@ -135,15 +146,17 @@ export default function Catalogue({filters:f,results,recommendations,query}:Prop
  <div className="chips">{chips.map(([k,v])=><button key={k+v} onClick={()=>{if(k==='q')setSearch('');toggle(k,v);}}>{labels.get(k+':'+v)||(k==='minPrice'?'From '+money(+v):k==='maxPrice'?'Up to '+money(+v):v)} ×</button>)}{!!chips.length&&<button onClick={()=>{setSearch('');const p=new URLSearchParams();if(params.has('sort'))p.set('sort',params.get('sort')!);update(p);}}>Clear all</button>}</div>
  <p id="count" role="status">{error|| (loading?'Updating results…':list.total?list.total+' matching demo '+(list.total===1?'car':'cars'):'No matching cars. Remove a filter to broaden your search.')}</p>
  {!error&&<Cards cars={list.items}/>}
- <section className="car-alert" aria-labelledby="car-alert-title"><div className="alert-intro"><img className="alert-illustration" src="/assets/images/car-alert-illustration.png" alt=""/><h2 id="car-alert-title">Do you wish to set up an alert?</h2></div><div className="alert-form-area"><form className="alert-form" onSubmit={e=>{e.preventDefault();setAlertMessage('Alert sign-up is coming soon.');}}><label className="visually-hidden" htmlFor="alert-phone">Enter your mobile number</label><input id="alert-phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,16}" required placeholder="Enter your mobile number" value={alertPhone} onChange={e=>{setAlertPhone(e.target.value);setAlertMessage('');}}/><button type="submit">Notify me</button></form><p className="alert-description">We’ll notify you when similar cars are added to our inventory.</p><p className="alert-consent">By continuing, you agree to NU by Nippon’s <a href="/#terms">Terms</a> and <a href="/#privacy">Privacy Policy</a>.</p>{alertMessage&&<p className="alert-feedback" role="status">{alertMessage}</p>}</div></section>
- </section></div><CarCarousel title="You Might Like" cars={suggested.length?suggested:suggestionPool.slice(0,8)}/>{recentCars.length>0&&<CarCarousel title="Recently Viewed Cars" cars={recentListings}/>}
+ <section className="car-alert" aria-labelledby="car-alert-title"><div className="alert-intro"><img className="alert-illustration" src="/assets/images/car-alert-illustration.webp" alt=""/><h2 id="car-alert-title">Do you wish to set up an alert?</h2></div><div className="alert-form-area"><form className="alert-form" onSubmit={e=>{e.preventDefault();setAlertMessage('Alert sign-up is coming soon.');}}><label className="visually-hidden" htmlFor="alert-phone">Enter your mobile number</label><input id="alert-phone" type="tel" autoComplete="tel" inputMode="tel" pattern="[0-9+() -]{8,16}" required placeholder="Enter your mobile number" value={alertPhone} onChange={e=>{setAlertPhone(e.target.value);setAlertMessage('');}}/><button type="submit">Notify me</button></form><p className="alert-description">We’ll notify you when similar cars are added to our inventory.</p><p className="alert-consent">By continuing, you agree to NU by Nippon’s <Link href="/#terms">Terms</Link> and <Link href="/#privacy">Privacy Policy</Link>.</p>{alertMessage&&<p className="alert-feedback" role="status">{alertMessage}</p>}</div></section>
+ </section></div>
+ <NuBenefits/>
+ <CarCarousel title="You Might Like" cars={suggested.length?suggested:suggestionPool.slice(0,8)}/>{recentCars.length>0&&<CarCarousel title="Recently Viewed Cars" cars={recentListings}/>}
  <section className="catalogue-stories" aria-labelledby="catalogue-stories-title">
   <div className="catalogue-section-intro"><h2 id="catalogue-stories-title">Trusted by 18,000+ car buyers</h2><p>Real ownership stories from drivers across Bengaluru, Mumbai, and Delhi NCR.</p></div>
   <div className="catalogue-story-grid" role="region" aria-label="Customer stories" tabIndex={0}>
    {[
     ['/assets/images/nu_smile/nu_smile1.webp','Rohan Kulkarni','Bengaluru · 2022 Hyundai Creta','The honest inspection made choosing my Creta easy.'],
-    ['/assets/images/nu_smile/nu-smile2.avif','Meera Nair','Mumbai · 2021 Honda City','Fixed pricing and doorstep delivery made the whole experience stress-free.'],
-    ['/assets/images/nu_smile/nu_smile3.jpeg','Siddharth Verma','Gurugram · 2022 Tata Nexon','The warranty and money-back promise gave my family confidence.'],
+    ['/assets/images/nu_smile/nu-smile2.webp','Meera Nair','Mumbai · 2021 Honda City','Fixed pricing and doorstep delivery made the whole experience stress-free.'],
+    ['/assets/images/nu_smile/nu_smile3.webp','Siddharth Verma','Gurugram · 2022 Tata Nexon','The warranty and money-back promise gave my family confidence.'],
    ].map(([image,name,details,quote])=><article className="catalogue-story" key={name}><img src={image} alt={`Happy NU customer, ${name}`} loading="lazy" decoding="async"/><div><h3>{name}</h3><small>{details}</small><p>“{quote}”</p></div></article>)}
   </div>
   <div className="catalogue-faq" aria-labelledby="catalogue-faq-title"><div className="catalogue-section-intro"><h2 id="catalogue-faq-title">Frequently asked questions</h2><p>What to know before choosing a Nippon-certified car.</p></div><div className="catalogue-faq-list">

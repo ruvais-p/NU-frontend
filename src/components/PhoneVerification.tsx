@@ -55,7 +55,7 @@ export function PhoneVerification({ purpose, onVerified, onCancel }: Props) {
   return (
     <dialog className="authDialog otpDialog" ref={dialog} aria-labelledby="otp-title"
       onCancel={(event) => { event.preventDefault(); if (!busy) onCancel(); }}>
-      <img className="otpIllustration" src="/assets/images/otp-verification.png" width="1536" height="1024" alt="" />
+      <img className="otpIllustration" src="/assets/images/otp-verification.webp" width="1536" height="1024" alt="" />
       <form className="otpForm" onSubmit={submit}>
         <span className="otpEyebrow">NU BY NIPPON · SECURE SIGN IN</span>
         <h2 id="otp-title">{sent ? "Verify your number" : title}</h2>

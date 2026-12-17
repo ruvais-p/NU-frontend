@@ -1,10 +1,7 @@
-import {useRef, useState, type SyntheticEvent} from 'react';
+import {useRef, useState} from 'react';
+import {imageSource} from '../imageFallback';
 
 type Photo = {src: string; caption: string};
-
-function fallback(event: SyntheticEvent<HTMLImageElement>) {
-  event.currentTarget.style.visibility = 'hidden';
-}
 
 export function VehicleGallery({photos, title, assured}: {photos: Photo[]; title: string; assured?: boolean}) {
   const [index, setIndex] = useState(0);
@@ -22,11 +19,13 @@ export function VehicleGallery({photos, title, assured}: {photos: Photo[]; title
   function arrow(step: number) {
     return <button type="button" className={step < 0 ? 'prev' : 'next'} aria-label={step < 0 ? 'Previous photo' : 'Next photo'} onClick={() => move(step)}>{step < 0 ? '‹' : '›'}</button>;
   }
-  if (!photo) return <section className="gallery panel" aria-label="No vehicle photos available"/>;
+  if (!photo) return <section className="gallery panel" aria-label="Vehicle photos">
+    <div className="hero-photo"><img src={imageSource()} alt="Vehicle photo unavailable"/></div>
+  </section>;
   return <section className="gallery panel" aria-label="Vehicle photos">
     <div className="hero-photo">
       <button type="button" className="open-photo" aria-label={'Enlarge photo: ' + photo.caption} aria-haspopup="dialog" onClick={() => open(index)}>
-        <img key={photo.src} src={photo.src} alt={title + ' · ' + photo.caption} onError={fallback}/>
+        <img key={photo.src} src={imageSource(photo.src)} alt={title + ' · ' + photo.caption}/>
       </button>
       {assured && <b className="assured">✓ Nippon Assured</b>}
       {multiple && <>{arrow(-1)}{arrow(1)}</>}
@@ -34,7 +33,7 @@ export function VehicleGallery({photos, title, assured}: {photos: Photo[]; title
     </div>
     {multiple && <div className="thumbs">{photos.map((p, i) =>
       <button type="button" key={i} aria-haspopup="dialog" aria-label={'Enlarge photo ' + (i + 1) + ': ' + p.caption} aria-pressed={i === index} onClick={() => open(i)}>
-        <img src={p.src} alt="" onError={fallback}/>
+        <img src={imageSource(p.src)} alt=""/>
       </button>
     )}</div>}
     <dialog className="photo-viewer" ref={dialog} aria-label={title + ' photo gallery'} onKeyDown={event => {
@@ -44,7 +43,7 @@ export function VehicleGallery({photos, title, assured}: {photos: Photo[]; title
       }
     }}>
       <button type="button" className="close-viewer" aria-label="Close gallery" onClick={() => dialog.current?.close()}>×</button>
-      <img className="enlarged-photo" key={photo.src} src={photo.src} alt={title + ' · ' + photo.caption} onError={fallback}/>
+      <img className="enlarged-photo" key={photo.src} src={imageSource(photo.src)} alt={title + ' · ' + photo.caption}/>
       <div className="viewer-controls">
         {multiple && arrow(-1)}
         <p aria-live="polite">{photo.caption} <small>{counter}</small></p>

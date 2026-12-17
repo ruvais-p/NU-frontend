@@ -102,7 +102,7 @@ export function StaffNavigation({
       }}
     >
       <div className={styles.brand}>
-        <img src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" />
+        <img src="/assets/images/nu-by-nippon.webp" alt="NU by Nippon" />
         <button
           type="button"
           className={styles.collapse}

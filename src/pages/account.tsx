@@ -1,3 +1,4 @@
+import Link from "next/link";
 import {ArrowRight, CalendarCheck, ChevronRight, Heart} from 'lucide-react';
 import Head from 'next/head';
 import {useState} from 'react';
@@ -7,6 +8,7 @@ import {SiteFooter} from '../components/SiteFooter';
 import {SiteHeader} from '../components/SiteHeader';
 import {useWishlist} from '../components/Wishlist';
 import {wishlistPageProps} from '../catalogue/wishlist';
+import {imageSource} from '../imageFallback';
 
 export const getServerSideProps = wishlistPageProps('account');
 
@@ -20,10 +22,9 @@ function AccountCar({car, requestedAt}: {car: Car; requestedAt?: string}) {
 
   return (
     <li className="flex items-center gap-2 border-b border-light-outline-variant py-5">
-      <a href={'/cars/' + car.id} className="group flex min-w-0 flex-1 items-center gap-3 sm:gap-5">
-        {car.imageUrl && <img key={car.imageUrl} src={car.imageUrl} alt="" loading="lazy"
-          onError={event => { event.currentTarget.style.visibility = 'hidden'; }}
-          className="h-20 w-24 shrink-0 rounded-md bg-light-surface-container-low object-contain p-1 sm:h-24 sm:w-36"/>}
+      <Link href={'/cars/' + car.id} className="group flex min-w-0 flex-1 items-center gap-3 sm:gap-5">
+        <img src={imageSource(car.imageUrl)} alt="" loading="lazy"
+          className="h-20 w-24 shrink-0 rounded-md bg-light-surface-container-low object-contain p-1 sm:h-24 sm:w-36"/>
         <div className="min-w-0 break-words">
           <h3 className="text-title-md group-hover:text-nu-red">{title}</h3>
           <p className="mt-1 text-body-md text-light-on-surface-variant">
@@ -37,7 +38,7 @@ function AccountCar({car, requestedAt}: {car: Car; requestedAt?: string}) {
           )}
         </div>
         {requestedAt && <ChevronRight className="ml-auto shrink-0" size={20} aria-hidden="true"/>}
-      </a>
+      </Link>
       {!requestedAt && (
         <button type="button" aria-label={'Remove ' + title + ' from shortlist'} disabled={busy}
           onClick={() => toggle(car.id)}
@@ -70,9 +71,9 @@ export default function Account() {
               </p>
             )}
           </div>
-          <a href="/used-cars" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-light-primary px-5 text-label-lg text-white hover:bg-light-on-primary-container">
+          <Link href="/used-cars" className="inline-flex min-h-11 items-center gap-2 rounded-full bg-light-primary px-5 text-label-lg text-white hover:bg-light-on-primary-container">
             Explore cars <ArrowRight size={18} aria-hidden="true"/>
-          </a>
+          </Link>
         </div>
 
         {status === 'error' && (

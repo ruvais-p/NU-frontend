@@ -1,3 +1,5 @@
+import Link from "next/link";
+import {useRouter} from 'next/router';
 import {useEffect,useRef,useState, type MouseEvent as ReactMouseEvent} from 'react';
 import {UserRound} from 'lucide-react';
 import {slug} from '../catalogue/api';
@@ -45,6 +47,7 @@ function HeaderIcon({name}:{name:'search'|'menu'|'favorite'}){
  return <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name]}/></svg>;
 }
 export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
+ const router=useRouter();
  const root=useRef<HTMLElement>(null),input=useRef<HTMLInputElement>(null);
  const {status} = useWishlist();
  const [signIn, setSignIn] = useState(false);
@@ -63,7 +66,7 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
    return <button type="button" className={className} aria-haspopup="dialog" aria-controls="nu-contact" onClick={()=>contactDialog.current?.showModal()}>{text}</button>;
  }
  function menuLinks(label:string, links:string[][]) {
-   return label === 'Sell car' ? contactButton('text-left', 'Contact NU about selling your car') : links.map(([text, href]) => <a key={text} href={href}>{text}</a>);
+   return label === 'Sell car' ? contactButton('text-left', 'Contact NU about selling your car') : links.map(([text, href]) => <Link key={text} href={href}>{text}</Link>);
  }
  const [searchOpen,setSearchOpen]=useState(false);
  useEffect(()=>{if(searchOpen)input.current?.focus()},[searchOpen]);
@@ -104,12 +107,12 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
       {/* Top Row */}
       <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-1 pb-3 nu-header-main md:h-20 md:flex md:justify-between md:gap-gutter-md md:pb-0">
         <div className="col-start-1 row-start-1 flex min-h-14 min-w-0 items-center gap-1 md:gap-gutter-md">
-          <a href="/" className="flex items-center shrink-0 rounded bg-white px-1.5 py-1" aria-label="NU by Nippon Home">
-            <img src="/assets/images/nu-by-nippon.png" width="528" height="265" alt="NU by Nippon" className="h-8 md:h-9 w-auto object-contain"/>
-          </a>
+          <Link href="/" className="flex items-center shrink-0 rounded bg-white px-1.5 py-1" aria-label="NU by Nippon Home">
+            <img src="/assets/images/nu-by-nippon.webp" width="528" height="265" alt="NU by Nippon" className="h-8 md:h-9 w-auto object-contain"/>
+          </Link>
 
           {/* City Pill */}
-          <select onChange={e=>location.assign("/used-cars?city="+slug(e.target.value))} aria-label="City" className="hidden md:block text-black rounded-full border-light-outline-variant py-2 pl-2 pr-7 text-label-md md:pl-4">
+          <select onChange={e=>void router.push("/used-cars?city="+slug(e.target.value))} aria-label="City" className="hidden md:block text-black rounded-full border-light-outline-variant py-2 pl-2 pr-7 text-label-md md:pl-4">
             {["Bengaluru", "Mumbai", "Delhi NCR", "Hyderabad", "Pune", "Chennai","Kochi"].map(city => <option key={city}>{city}</option>)}
           </select>
 
@@ -117,7 +120,10 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
         </div>
 
           {/* Header Search Pill */}
-          <form action="/used-cars" role="search" id="car-search" className="mobile-search col-span-2 row-start-2 min-w-0 flex items-center flex-1 md:max-w-xs px-3.5 py-2 rounded-full bg-white border border-light-outline-variant focus-within:border-black">
+          <form action="/used-cars" role="search" id="car-search" onSubmit={event=>{
+            event.preventDefault();
+            void router.push({pathname:'/used-cars',query:{q:input.current?.value??''}});
+          }} className="mobile-search col-span-2 row-start-2 min-w-0 flex items-center flex-1 md:max-w-xs px-3.5 py-2 rounded-full bg-white border border-light-outline-variant focus-within:border-black">
             <HeaderIcon name="search"/>
             <input name="q" ref={input} type="search" aria-label="Search cars by year, make, or model" placeholder="Search by year, make or model" className="w-full border-0 bg-transparent p-0 font-body text-body-md text-black placeholder:text-black focus:ring-0"/>
           </form>
@@ -135,14 +141,14 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
 
           <div className="header-actions flex items-center md:gap-gutter-md">
             <button type="button" className="mobile-search-toggle flex md:hidden w-11 h-11 items-center justify-center" aria-controls="car-search" onClick={()=>setSearchOpen(!searchOpen)} aria-label={searchOpen?"Close search":"Open search"} aria-expanded={searchOpen}><HeaderIcon name="search"/></button>
-            <a href="/account" aria-label="Account" onClick={handleCustomerLink} className="flex min-h-11 flex-col items-center justify-center hover:text-nu-red">
+            <Link href="/account" aria-label="Account" onClick={handleCustomerLink} className="flex min-h-11 flex-col items-center justify-center hover:text-nu-red">
               <UserRound size={20} strokeWidth={1.7} aria-hidden="true"/>
               <span className="hidden md:inline font-label text-label-sm">Account</span>
-            </a>
-            <a href="/wishlist" aria-label="Shortlisted cars" onClick={handleCustomerLink} className="flex min-h-11 flex-col items-center justify-center hover:text-nu-red">
+            </Link>
+            <Link href="/wishlist" aria-label="Shortlisted cars" onClick={handleCustomerLink} className="flex min-h-11 flex-col items-center justify-center hover:text-nu-red">
               <HeaderIcon name="favorite"/>
               <span className="hidden md:inline font-label text-label-sm" data-design-text-token="label-sm">Shortlisted</span>
-            </a>
+            </Link>
 
 
             <details name="header-menu" className="relative lg:hidden">
@@ -177,18 +183,18 @@ export function SiteHeader({focusFilter}:{focusFilter?:(id:string)=>void}){
                 {label === "Make and Model" ? Object.entries(models).map(([make, cars]) => (
                   <section key={make}>
                     <h3>{make}</h3>
-                    {cars.map(car => <a key={car} href={catalogueLink(label,make+" "+car)}>{car}</a>)}
+                    {cars.map(car => <Link key={car} href={catalogueLink(label,make+" "+car)}>{car}</Link>)}
                   </section>
-                )) : choices.map(choice => <a key={choice} href={catalogueLink(label,choice)}>{choice}</a>)}
+                )) : choices.map(choice => <Link key={choice} href={catalogueLink(label,choice)}>{choice}</Link>)}
               </div>
             </details>
           ))}
         </div>
       </div>
       {signIn && <PhoneVerification purpose="account" onCancel={() => setSignIn(false)}
-        onVerified={() => window.location.assign('/account')}/>}
+        onVerified={async () => {await router.push('/account');setSignIn(false);}}/>}
       <dialog id="nu-contact" ref={contactDialog} className="nu-contact-dialog" aria-labelledby="nu-contact-title">
-        <img className="nu-contact-image" src="/assets/images/nu-contact.png" width="1536" height="1024" loading="lazy" alt=""/>
+        <img className="nu-contact-image" src="/assets/images/nu-contact.webp" width="1536" height="1024" loading="lazy" alt=""/>
         <div className="nu-contact-content">
         <h2 id="nu-contact-title">Contact NU by Nippon</h2>
         <p>Call or message our team at <strong className="whitespace-nowrap">{contactNumber}</strong>.</p>

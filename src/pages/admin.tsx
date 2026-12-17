@@ -592,7 +592,7 @@ export default function Admin() {
         />
       ) : (
         <header>
-          <img src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" />
+          <img src="/assets/images/nu-by-nippon.webp" alt="NU by Nippon" />
           <strong>Staff dashboard</strong>
         </header>
       )}

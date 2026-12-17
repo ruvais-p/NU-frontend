@@ -1,8 +1,9 @@
+import Link from "next/link";
 import {ArrowRight} from 'lucide-react';
 import Head from 'next/head';
 import Image from 'next/image';
 import {useState} from 'react';
-import wishlistIllustration from '../../public/assets/images/Thoughtful Wishlist Shopping Illustration.png';
+import wishlistIllustration from '../../public/assets/images/Thoughtful Wishlist Shopping Illustration.webp';
 import {Cards} from '../components/Cards';
 import {PhoneVerification} from '../components/PhoneVerification';
 import {SiteFooter} from '../components/SiteFooter';
@@ -47,13 +48,13 @@ export default function Wishlist() {
               Sign in
             </button>
           )}
-          <a
+          <Link
             href="/used-cars"
             className="mt-6 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-light-primary px-6 py-3 text-label-lg text-white transition-colors hover:bg-light-on-primary-container focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-light-primary"
           >
             Explore more cars
             <ArrowRight size={18} aria-hidden="true"/>
-          </a>
+          </Link>
         </main>
       )}
       <SiteFooter/>

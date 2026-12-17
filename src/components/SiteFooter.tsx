@@ -1,9 +1,10 @@
+import Link from "next/link";
 export function SiteFooter() {
   return (
     <footer className="bg-light-primary text-white font-body antialiased">
       <div className="max-w-7xl mx-auto px-gutter-md md:px-page-margin py-8 md:py-12 grid grid-cols-2 md:grid-cols-4 gap-gutter-xl">
         <div className="col-span-2 md:col-span-1 flex flex-col gap-gutter-md">
-          <img loading="lazy" decoding="async" src="/assets/images/nu-by-nippon.png" alt="NU by Nippon" className="h-9 rounded bg-white px-2 py-1 w-auto object-contain self-start"/>
+          <img loading="lazy" decoding="async" src="/assets/images/nu-by-nippon.webp" alt="NU by Nippon" className="h-9 rounded bg-white px-2 py-1 w-auto object-contain self-start"/>
           <p className="font-body text-body-md text-white/85" data-design-text-token="body-md">Nippon-verified pre-owned cars with 200-point inspection, fixed pricing, and 1-year warranty.</p>
           <p className="font-body text-label-sm text-white/75" data-design-text-token="label-sm">nubynippon.com</p>
           <div className="flex items-center gap-3" role="group" aria-label="Social media">
@@ -15,18 +16,18 @@ export function SiteFooter() {
 
         <div className="flex flex-col gap-gutter-sm">
           <h4 className="font-headline text-title-md text-white" data-design-text-token="title-md">Buy Cars</h4>
-          <a href="/used-cars?bodyType=suv" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used SUVs</a>
-          <a href="/used-cars?bodyType=sedan" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Sedans</a>
-          <a href="/used-cars?bodyType=hatchback" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Hatchbacks</a>
-          <a href="/#car-finance" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Car Finance</a>
+          <Link href="/used-cars?bodyType=suv" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used SUVs</Link>
+          <Link href="/used-cars?bodyType=sedan" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Sedans</Link>
+          <Link href="/used-cars?bodyType=hatchback" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Hatchbacks</Link>
+          <Link href="/#car-finance" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Used Car Finance</Link>
         </div>
 
         <div className="flex flex-col gap-gutter-sm">
           <h4 className="font-headline text-title-md text-white" data-design-text-token="title-md">Nippon Assurance</h4>
-          <a href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">200-Point Inspection</a>
-          <a href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">1-Year Warranty</a>
-          <a href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">5-Day Money Back</a>
-          <a href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Free RC Transfer</a>
+          <Link href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">200-Point Inspection</Link>
+          <Link href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">1-Year Warranty</Link>
+          <Link href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">5-Day Money Back</Link>
+          <Link href="/#nippon-verification" className="font-body text-body-md text-white/80 hover:text-white" data-design-text-token="body-md">Free RC Transfer</Link>
         </div>
 
         <div className="flex flex-col gap-gutter-sm">
